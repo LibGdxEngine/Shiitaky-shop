@@ -28,6 +28,11 @@
 	respond 404
 }
 
+# Send www to the canonical apex so search engines see one site.
+www.{$DOMAIN_NAME:localhost} {
+	redir https://{$DOMAIN_NAME:localhost}{uri} permanent
+}
+
 {$DOMAIN_NAME:http://localhost} {
 	# Internal storefront headers are set only by the frontend server, never by clients.
 	request_header -X-Storefront-*
