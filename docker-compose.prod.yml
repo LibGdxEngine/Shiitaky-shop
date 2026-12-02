@@ -47,7 +47,7 @@ services:
     volumes:
       - django_prod_media:/app/media
     environment:
-      - OTEL_ENABLED=${OTEL_ENABLED:-true}
+      - OTEL_ENABLED=${OTEL_ENABLED:-false}
       - OTEL_SERVICE_NAME=mobser-backend
       - OTEL_SERVICE_VERSION=${APP_VERSION:-development}
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
@@ -59,10 +59,17 @@ services:
       - OTEL_METRIC_EXPORT_INTERVAL=30000
       - OTEL_EXPORTER_OTLP_TIMEOUT=5
       - DJANGO_SETTINGS_MODULE=core.settings.prod
+      - STOREFRONT_URL=${STOREFRONT_URL:-}
+      - MEDIA_PUBLIC_BASE=${MEDIA_PUBLIC_BASE:-}
+      - REVALIDATE_SECRET=${REVALIDATE_SECRET:-}
+      - INTERNAL_API_SECRET=${INTERNAL_API_SECRET:-}
+      - IP_HASH_SALT=${IP_HASH_SALT:-}
+      - STORE_ORDER_NOTIFY_EMAIL=${STORE_ORDER_NOTIFY_EMAIL:-}
+      - NUM_PROXIES=${NUM_PROXIES:-1}
       - SECRET_KEY=${SECRET_KEY}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS}
       - OTP_SECRET=${OTP_SECRET:-dev-otp-secret-key-32-chars-minimum-mobser}
-      - DEFAULT_FROM_EMAIL=${DEFAULT_FROM_EMAIL:-no-reply@mobser.local}
+      - DEFAULT_FROM_EMAIL=${DEFAULT_FROM_EMAIL:-no-reply@shitake-shop.local}
       - DB_HOST=db
       - DB_PORT=5432
       - DB_NAME=${DB_NAME:-postgres}
@@ -87,12 +94,12 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile.prod
-    command: celery -A core worker -l info -Q celery,maintenance
+    command: celery -A core worker -l info -Q celery,maintenance -c 1
     restart: always
     volumes:
       - django_prod_media:/app/media
     environment:
-      - OTEL_ENABLED=${OTEL_ENABLED:-true}
+      - OTEL_ENABLED=${OTEL_ENABLED:-false}
       - OTEL_SERVICE_NAME=mobser-worker
       - OTEL_SERVICE_VERSION=${APP_VERSION:-development}
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
@@ -104,10 +111,17 @@ services:
       - OTEL_METRIC_EXPORT_INTERVAL=30000
       - OTEL_EXPORTER_OTLP_TIMEOUT=5
       - DJANGO_SETTINGS_MODULE=core.settings.prod
+      - STOREFRONT_URL=${STOREFRONT_URL:-}
+      - MEDIA_PUBLIC_BASE=${MEDIA_PUBLIC_BASE:-}
+      - REVALIDATE_SECRET=${REVALIDATE_SECRET:-}
+      - INTERNAL_API_SECRET=${INTERNAL_API_SECRET:-}
+      - IP_HASH_SALT=${IP_HASH_SALT:-}
+      - STORE_ORDER_NOTIFY_EMAIL=${STORE_ORDER_NOTIFY_EMAIL:-}
+      - NUM_PROXIES=${NUM_PROXIES:-1}
       - SECRET_KEY=${SECRET_KEY}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS}
       - OTP_SECRET=${OTP_SECRET:-dev-otp-secret-key-32-chars-minimum-mobser}
-      - DEFAULT_FROM_EMAIL=${DEFAULT_FROM_EMAIL:-no-reply@mobser.local}
+      - DEFAULT_FROM_EMAIL=${DEFAULT_FROM_EMAIL:-no-reply@shitake-shop.local}
       - DB_HOST=db
       - DB_PORT=5432
       - DB_NAME=${DB_NAME:-postgres}
@@ -131,7 +145,7 @@ services:
     command: celery -A core beat -l info
     restart: always
     environment:
-      - OTEL_ENABLED=${OTEL_ENABLED:-true}
+      - OTEL_ENABLED=${OTEL_ENABLED:-false}
       - OTEL_SERVICE_NAME=mobser-beat
       - OTEL_SERVICE_VERSION=${APP_VERSION:-development}
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
@@ -143,10 +157,17 @@ services:
       - OTEL_METRIC_EXPORT_INTERVAL=30000
       - OTEL_EXPORTER_OTLP_TIMEOUT=5
       - DJANGO_SETTINGS_MODULE=core.settings.prod
+      - STOREFRONT_URL=${STOREFRONT_URL:-}
+      - MEDIA_PUBLIC_BASE=${MEDIA_PUBLIC_BASE:-}
+      - REVALIDATE_SECRET=${REVALIDATE_SECRET:-}
+      - INTERNAL_API_SECRET=${INTERNAL_API_SECRET:-}
+      - IP_HASH_SALT=${IP_HASH_SALT:-}
+      - STORE_ORDER_NOTIFY_EMAIL=${STORE_ORDER_NOTIFY_EMAIL:-}
+      - NUM_PROXIES=${NUM_PROXIES:-1}
       - SECRET_KEY=${SECRET_KEY}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS}
       - OTP_SECRET=${OTP_SECRET:-dev-otp-secret-key-32-chars-minimum-mobser}
-      - DEFAULT_FROM_EMAIL=${DEFAULT_FROM_EMAIL:-no-reply@mobser.local}
+      - DEFAULT_FROM_EMAIL=${DEFAULT_FROM_EMAIL:-no-reply@shitake-shop.local}
       - DB_HOST=db
       - DB_PORT=5432
       - DB_NAME=${DB_NAME:-postgres}
@@ -171,9 +192,16 @@ services:
       dockerfile: Dockerfile.prod
       args:
         - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+        # Pages prerendered by `next build` bake these in until their first ISR refresh.
+        - SITE_URL=${STOREFRONT_URL:-}
+        - GA_MEASUREMENT_ID=${GA_MEASUREMENT_ID:-}
+        - META_PIXEL_ID=${META_PIXEL_ID:-}
+        - GOOGLE_SITE_VERIFICATION=${GOOGLE_SITE_VERIFICATION:-}
+        - BING_SITE_VERIFICATION=${BING_SITE_VERIFICATION:-}
+        - FACEBOOK_DOMAIN_VERIFICATION=${FACEBOOK_DOMAIN_VERIFICATION:-}
     restart: always
     environment:
-      - OTEL_ENABLED=${OTEL_ENABLED:-true}
+      - OTEL_ENABLED=${OTEL_ENABLED:-false}
       - OTEL_SERVICE_NAME=mobser-frontend
       - OTEL_SERVICE_VERSION=${APP_VERSION:-development}
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
@@ -189,6 +217,15 @@ services:
       - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
       - NEXTAUTH_URL=${NEXTAUTH_URL}
       - BACKEND_API_URL=${BACKEND_API_URL}
+      - REVALIDATE_SECRET=${REVALIDATE_SECRET:-}
+      - INTERNAL_API_SECRET=${INTERNAL_API_SECRET:-}
+      - NUM_PROXIES=${NUM_PROXIES:-1}
+      - SITE_URL=${STOREFRONT_URL:-}
+      - GA_MEASUREMENT_ID=${GA_MEASUREMENT_ID:-}
+      - META_PIXEL_ID=${META_PIXEL_ID:-}
+      - GOOGLE_SITE_VERIFICATION=${GOOGLE_SITE_VERIFICATION:-}
+      - BING_SITE_VERIFICATION=${BING_SITE_VERIFICATION:-}
+      - FACEBOOK_DOMAIN_VERIFICATION=${FACEBOOK_DOMAIN_VERIFICATION:-}
       - AUTH_SESSION_REDIS_URL=${AUTH_SESSION_REDIS_URL:-redis://redis:6379/2}
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
@@ -215,13 +252,17 @@ services:
       - DOMAIN_NAME=${DOMAIN_NAME:-localhost}
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile
+      - django_prod_media:/srv/media:ro
       - caddy_prod_data:/data
       - caddy_prod_config:/config
     depends_on:
       - backend
       - frontend
 
+  # Telemetry stack: off by default to fit small hosts. Start it with
+  # `--profile observability` and set OTEL_ENABLED=true (see docs/observability.md).
   otel-collector:
+    profiles: [observability]
     image: otel/opentelemetry-collector-contrib:0.160.0
     restart: unless-stopped
     mem_limit: 512m
@@ -251,6 +292,7 @@ services:
     security_opt:
     - no-new-privileges:true
   loki:
+    profiles: [observability]
     image: grafana/loki:3.7.7
     restart: unless-stopped
     mem_limit: 768m
@@ -268,6 +310,7 @@ services:
     - ./observability/loki.yaml:/etc/loki/config.yaml:ro
     - loki_data:/loki
   tempo:
+    profiles: [observability]
     image: grafana/tempo:2.10.8
     restart: unless-stopped
     mem_limit: 768m
@@ -285,6 +328,7 @@ services:
     - ./observability/tempo.yaml:/etc/tempo/config.yaml:ro
     - tempo_data:/var/tempo
   prometheus:
+    profiles: [observability]
     image: prom/prometheus:v3.14.0
     restart: unless-stopped
     mem_limit: 512m
@@ -317,6 +361,7 @@ services:
       timeout: 5s
       retries: 3
   grafana:
+    profiles: [observability]
     image: grafana/grafana:13.2.1
     restart: unless-stopped
     mem_limit: 512m

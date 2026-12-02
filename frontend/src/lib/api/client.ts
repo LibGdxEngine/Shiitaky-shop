@@ -21,6 +21,8 @@ export interface RequestOptions {
   timeoutMs?: number;
   /** "blob" returns the raw body of a successful response (file downloads); errors are still parsed as JSON. */
   responseType?: "json" | "blob";
+  /** Server only: cache the response in the Next.js data cache instead of the default `no-store`. */
+  next?: { revalidate?: number | false; tags?: string[] };
 }
 
 interface ClientOptions {
@@ -102,7 +104,7 @@ export function createApiClient(config: ClientOptions) {
         headers,
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
         signal: controller.signal,
-        cache: "no-store",
+        ...(options.next ? { next: options.next } : { cache: "no-store" as const }),
       });
       if (response.status === 204) return undefined as T;
       if (options.responseType === "blob" && response.ok) return (await response.blob()) as T;

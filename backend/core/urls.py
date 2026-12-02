@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path, include
 from drf_spectacular.views import (
@@ -16,6 +18,9 @@ from apps.common.observability import health_live, health_ready, observability_a
 from core.schema import annotate_views
 
 annotate_views()
+
+admin.site.site_header = admin.site.site_title = 'Shitake-Shop'
+admin.site.index_title = 'إدارة شيتاكي شوب'
 
 urlpatterns = [
     path('internal/observability/auth/', observability_auth, name='observability_auth'),
@@ -45,5 +50,11 @@ urlpatterns = [
     path('api/billing/', include('apps.billing.urls', namespace='billing')),
     path('api/notifications/', include('apps.notifications.urls', namespace='notifications')),
     path('api/audit/', include('apps.audit.urls', namespace='audit')),
-    path('api/product/browser_agent/', include('product.browser_agent.urls', namespace='browser_agent')),
+
+    # Storefront
+    path('api/product/store/', include('product.store.urls', namespace='store')),
+    path('api/product/blog/', include('product.blog.urls', namespace='blog')),
 ]
+
+# Caddy serves /media in production; runserver needs Django to do it in development.
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

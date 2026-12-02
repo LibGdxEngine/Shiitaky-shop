@@ -34,6 +34,7 @@ from .social import (
     ProviderNotConfiguredError,
     SocialAuthError,
     SocialIdentity,
+    SocialLinkRequiresPasswordError,
 )
 
 __all__ = [
@@ -62,4 +63,5 @@ __all__ = [
     "ProviderNotConfiguredError",
     "SocialAuthError",
     "SocialIdentity",
+    "SocialLinkRequiresPasswordError",
 ]

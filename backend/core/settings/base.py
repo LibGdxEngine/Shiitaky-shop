@@ -19,7 +19,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'drf_spectacular',
     'django_celery_beat',
-    
+    'django_prose_editor',
+
     # Platform apps
     'apps.common.apps.CommonConfig',
     'apps.accounts.apps.AccountsConfig',
@@ -31,7 +32,8 @@ INSTALLED_APPS = [
     'apps.audit.apps.AuditConfig',
 
     # Product apps
-    'product.browser_agent.apps.BrowserAgentConfig',
+    'product.store.apps.StoreConfig',
+    'product.blog.apps.BlogConfig',
 ]
 
 MIDDLEWARE = [
@@ -134,14 +136,29 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.BasicAuthentication',
     ],
     'DEFAULT_SCHEMA_CLASS': 'core.schema.ContractAutoSchema',
+    # Proxies in front of Django (Caddy = 1; edge + gateway = 2), so per-IP throttles key on the client.
+    'NUM_PROXIES': int(os.environ.get('NUM_PROXIES', 1)),
     'DEFAULT_THROTTLE_RATES': {
-        'agent_runs': os.environ.get('AGENT_RUN_THROTTLE', '20/hour'),
+        'store-orders-ip': '30/hour',
+        'store-orders-phone': '5/hour',
+        'store-search': '60/min',
+        'store-quote': '60/min',
+        'store-reviews': '5/hour',
+        'store-register': '5/hour',
+        'store-login-ip': '30/min',
+        'store-login-identifier': '5/min',
+        'store-login-email-global': '50/hour',
+        'store-internal-noip': '120/min',
+        'auth-password': '5/hour',
+        'auth-email-verify-request': '3/hour',
+        'auth-email-verify-request-day': '10/day',
+        'auth-email-verify-confirm': '10/hour',
     },
 }
 
 # OpenAPI / Swagger configuration
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'Dockerized Full-Stack Template API',
+    'TITLE': 'Shitake-Shop API',
     'DESCRIPTION': 'API documentation for our Next.js + Django starter project.',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
@@ -154,9 +171,7 @@ SPECTACULAR_SETTINGS = {
         'UserStatusEnum': 'apps.accounts.models.UserStatus.choices',
         'VerificationPurposeEnum': 'apps.accounts.models.VerificationPurpose.choices',
         'SubscriptionStatusEnum': 'apps.billing.models.Subscription.Status',
-        'AgentInputTypeEnum': 'product.browser_agent.serializers.INPUT_TYPES',
-        'AgentControlActionEnum': 'product.browser_agent.serializers.CONTROL_ACTIONS',
-        'AgentControlEnum': 'product.browser_agent.serializers.CONTROL_STATES',
+        'OrderStatusEnum': 'product.store.models.Order.Status',
     },
 }
 
@@ -195,6 +210,11 @@ HIREAGENTS_CONNECTIONS = {
         'webhook_signing_secret': os.environ.get('HIREAGENTS_SUPPORT_WEBHOOK_SIGNING_SECRET', ''),
     },
 }
+
+# OTP delivery over WhatsApp needs both auth-channel credentials; otherwise flows fall back to email.
+WHATSAPP_PROVIDER_CONFIGURED = bool(
+    HIREAGENTS_CONNECTIONS['auth']['channel_id'] and HIREAGENTS_CONNECTIONS['auth']['api_key']
+)
 
 # ------------------------------------------------------------------------------
 # Social Sign-In Providers
@@ -258,9 +278,6 @@ CELERY_TASK_ROUTES = {
     'apps.common.tasks.cleanup_temp_uploads': {'queue': 'maintenance'},
     'apps.common.tasks.cleanup_task_records': {'queue': 'maintenance'},
     'apps.notifications.tasks.send_scheduled_reports': {'queue': 'maintenance'},
-    # Browser runs need Chromium and plenty of memory, so only the browser worker takes them.
-    'product.browser_agent.tasks.run_agent': {'queue': 'browser'},
-    'product.browser_agent.tasks.reap_stale_runs': {'queue': 'maintenance'},
 }
 
 # Defaults for the shared task base class in apps.common.tasks.
@@ -300,10 +317,6 @@ CELERY_BEAT_SCHEDULE = {
     'cleanup-task-records': {
         'task': 'apps.common.tasks.cleanup_task_records',
         'schedule': crontab(hour='4', minute='0'),
-    },
-    'reap-stale-agent-runs': {
-        'task': 'product.browser_agent.tasks.reap_stale_runs',
-        'schedule': crontab(minute='*/10'),
     },
     'expire-pending-invitations': {
         'task': 'apps.organizations.tasks.expire_pending_invitations',
@@ -345,7 +358,20 @@ CACHES = {
 # Email
 # ------------------------------------------------------------------------------
 EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
-DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'no-reply@mobser.local')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'no-reply@shitake-shop.local')
+
+# ------------------------------------------------------------------------------
+# Storefront (product.store / product.blog)
+# ------------------------------------------------------------------------------
+# Public storefront origin, used for admin "view on site" links.
+STOREFRONT_URL = os.environ.get('STOREFRONT_URL') or 'http://localhost'
+# Prefix for absolute media URLs in API responses; empty means same-origin /media/.
+MEDIA_PUBLIC_BASE = os.environ.get('MEDIA_PUBLIC_BASE', '')
+NEXT_REVALIDATE_URL = os.environ.get('NEXT_REVALIDATE_URL', 'http://frontend:3000/api/revalidate')
+REVALIDATE_SECRET = os.environ.get('REVALIDATE_SECRET', '')
+INTERNAL_API_SECRET = os.environ.get('INTERNAL_API_SECRET', '')
+STORE_ORDER_NOTIFY_EMAIL = os.environ.get('STORE_ORDER_NOTIFY_EMAIL', '')
+IP_HASH_SALT = os.environ.get('IP_HASH_SALT', '')
 
 # ------------------------------------------------------------------------------
 # Logging
@@ -389,21 +415,3 @@ LOGGING = {
         },
     },
 }
-
-
-# Browser agent (product.browser_agent). The engine reads its own provider and browser
-# tuning from the environment: OPENROUTER_API_KEY, MODEL, HEADLESS, PROXY_*,
-# ALLOW_ANY_EXIT_IP, ALLOWED_DOMAINS (see .env.example).
-AGENT_DATA_ROOT = Path(os.environ.get('AGENT_DATA_ROOT', BASE_DIR / 'agent_data'))
-AGENT_RUNS_ROOT = AGENT_DATA_ROOT / 'runs'
-AGENT_PROFILES_ROOT = AGENT_DATA_ROOT / 'profiles'
-# Includes time the user spends driving the browser during a handoff.
-AGENT_RUN_TIMEOUT = int(os.environ.get('AGENT_RUN_TIMEOUT', 1800))
-AGENT_MAX_ACTIVE_RUNS_PER_ORG = int(os.environ.get('AGENT_MAX_ACTIVE_RUNS_PER_ORG', 2))
-AGENT_ARTIFACT_RETENTION_DAYS = int(os.environ.get('AGENT_ARTIFACT_RETENTION_DAYS', 14))
-AGENT_RECURSION_LIMIT = int(os.environ.get('AGENT_RECURSION_LIMIT', 150))
-# A running run's worker beats every AGENT_HEARTBEAT_S; one silent for AGENT_STALE_AFTER_S
-# is resumed by the reaper from its last finished step, at most AGENT_MAX_RECOVERIES times.
-AGENT_HEARTBEAT_S = int(os.environ.get('AGENT_HEARTBEAT_S', 30))
-AGENT_STALE_AFTER_S = int(os.environ.get('AGENT_STALE_AFTER_S', 180))
-AGENT_MAX_RECOVERIES = int(os.environ.get('AGENT_MAX_RECOVERIES', 2))

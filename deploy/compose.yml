@@ -92,6 +92,10 @@ services:
       NEXT_PUBLIC_API_URL: /api
       NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?Set NEXTAUTH_SECRET}
       NEXTAUTH_URL: ${NEXTAUTH_URL:?Set NEXTAUTH_URL}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:-}
+      NUM_PROXIES: ${NUM_PROXIES:-2}
+      SITE_URL: ${STOREFRONT_URL:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     restart: unless-stopped
@@ -135,8 +139,11 @@ services:
     pids_limit: 64
     ports:
       - "127.0.0.1:${GATEWAY_PORT:-18080}:8080"
+    environment:
+      EDGE_SUBNET: ${EDGE_SUBNET:-}
     volumes:
       - ./gateway.Caddyfile:/etc/caddy/Caddyfile:ro
+      - media_data:/srv/media:ro
     networks:
       default:
       edge:

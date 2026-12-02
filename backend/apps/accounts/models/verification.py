@@ -11,6 +11,7 @@ class VerificationPurpose(models.TextChoices):
     CHANGE_EMAIL = "change_email", "Change Email"
     DELETE_ACCOUNT = "delete_account", "Delete Account"
     STEP_UP = "step_up", "Step Up"
+    VERIFY_EMAIL = "verify_email", "Verify Email"
 
 
 class VerificationChannel(models.TextChoices):

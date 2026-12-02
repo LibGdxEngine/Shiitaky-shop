@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شيتاكي — الصفحة الرئيسية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E3B2A'/%3E%3Cpath d='M16 6c-6 0-10 3.6-10 8.2 0 1.6 1 2.6 2.6 2.6h3.9v4.7c0 2.4 1.5 4.1 3.5 4.1s3.5-1.700 3.500-4.100v-4.700h3.900c1.600 0 2.600-1 2.600-2.600C26 9.600 22 6 16 6z' fill='%23B9D98A'/%3E%3C/svg%3E">
+<meta name="description" content="شيتاكي: عسل طبيعي، أعشاب، مكملات غذائية، ماتشا يابانية، زيوت خام وبهارات جلوتين فري. توصيل لكل محافظات مصر والدفع عند الاستلام.">
+<meta name="theme-color" content="#0A2B1E">
+<script>
+/* Font preloads only make sense over http(s); from file:// the browser rejects them and logs errors. */
+if (location.protocol !== "file:") ["alexandria-arabic", "noto-sans-arabic-arabic"].forEach(function (f) {
+  var l = document.createElement("link");
+  l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = "anonymous"; l.href = "fonts/" + f + ".woff2";
+  document.head.appendChild(l);
+});
+</script>
+<!-- First item of SHIITAKE.hero in data.js: lets the browser fetch the hero photo before the scripts run. -->
+<link rel="preload" href="img/hero/1069.webp" as="image" type="image/webp" fetchpriority="high">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+/* ---------- Fonts (SIL OFL, see fonts/OFL.txt) ---------- */
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/alexandria-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Alexandria";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/alexandria-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Noto Sans Arabic";font-style:normal;font-weight:100 900;font-stretch:100%;font-display:swap;src:url("fonts/noto-sans-arabic-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Noto Sans Arabic";font-style:normal;font-weight:100 900;font-stretch:100%;font-display:swap;src:url("fonts/noto-sans-arabic-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------- Tokens ---------- */
+:root{
+  --green-900:#0A2B1E;
+  --green-800:#0E3B2A;
+  --green-600:#256B3E;
+  --green-500:#2F7D4A;
+  --lime:#B9D98A;
+  --gold:#C9A24B;
+  --gold-ink:#7A5D17;
+  --cream:#F5F7F2;
+  --paper:#FFFFFF;
+  --tint:#E4EEDD;
+  --ink:#10291E;
+  --ink-2:#2E4438;
+  --muted:#4B5F54;
+  --line:#DDE6D6;
+  --on-dark:#D5E2D2;
+  --focus:var(--green-800);
+
+  --display:"Alexandria","Noto Sans Arabic",sans-serif;
+  --body:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+
+  /* Built-in easings are too weak; these have the punch. */
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+section[id],div[id="top"]{scroll-margin-top:92px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:24px}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{--focus:var(--gold);position:absolute;inset-inline-start:16px;top:-60px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--lime);color:var(--green-800);font-weight:600}
+.skip:focus{top:12px}
+
+:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.topbar,.nav,.hero,.offer-in,.story,.foot{--focus:var(--gold)}
+.showcase{--focus:var(--green-800)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:999px;font-family:var(--display);font-weight:700;font-size:16px;cursor:pointer;white-space:nowrap;
+  transition:transform 160ms var(--ease-out),background-color 160ms ease,box-shadow 160ms ease,border-color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn--lime{background:var(--lime);color:var(--green-800)}
+.btn--green{background:var(--green-500);color:#fff}
+.btn--ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);font-family:var(--body);font-weight:600}
+.btn--outline{background:transparent;color:var(--green-800);box-shadow:inset 0 0 0 1.5px var(--green-800);font-family:var(--body);font-weight:600;min-height:48px;padding:0 22px}
+.btn svg{flex:none}
+.lnk{transition:opacity 150ms ease}
+@media (hover:hover) and (pointer:fine){
+  .btn--lime:hover{background:#C6E29C}
+  .btn--green:hover{background:#297041}
+  .btn--ghost:hover{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);background:rgba(255,255,255,.06)}
+  .btn--outline:hover{background:var(--green-800);color:var(--cream)}
+  .lnk:hover{opacity:.7}
+}
+
+/* ---------- Top bar + nav ---------- */
+.topbar{background:var(--green-900);color:#CFE3B4;font-size:13px;text-align:center;padding:8px 24px}
+.nav{position:sticky;top:0;z-index:50;background:var(--green-800);color:var(--cream);transition:box-shadow 200ms ease}
+.nav.is-stuck{box-shadow:0 1px 0 rgba(201,162,75,.35),0 12px 28px -18px rgba(0,0,0,.7)}
+.nav-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 32px;padding-block:14px}
+.logo{display:block;line-height:0;border-radius:6px}
+.logo img{display:block;width:auto;height:56px}
+.nav-links{display:flex;align-items:center;gap:4px 28px;font-size:15px;font-weight:500}
+.nav-links a{padding:10px 2px;white-space:nowrap}
+.cart{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);font-size:15px;font-weight:600;cursor:pointer;
+  transition:transform 160ms var(--ease-out),background-color 160ms ease,box-shadow 160ms ease}
+.cart:active{transform:scale(.97)}
+.cart-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--lime);color:var(--green-800);font-family:var(--display);font-weight:700;font-size:12px;font-variant-numeric:tabular-nums}
+.cart:not(.has-items) .cart-count{display:none}
+@media (hover:hover) and (pointer:fine){.cart:hover{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}}
+@media (max-width:900px){
+  .nav-links{order:3;width:100%;overflow-x:auto;scrollbar-width:none;gap:4px 22px;margin-inline:-24px;padding-inline:24px;width:calc(100% + 48px)}
+  .nav-links::-webkit-scrollbar{display:none}
+}
+@media (max-width:520px){
+  .nav-in{padding-block:8px 2px;gap:0 16px}
+  .logo img{height:44px}
+  .nav-links{font-size:14.5px}
+  .nav-links a{padding-block:11px}
+  section[id]{scroll-margin-top:116px}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:
+  radial-gradient(760px 520px at 20% 46%,rgba(185,217,138,.16),transparent 70%),
+  radial-gradient(520px 380px at 96% 110%,rgba(201,162,75,.12),transparent 70%),
+  var(--green-800);color:var(--cream);overflow:clip}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,496px);gap:64px;align-items:center;padding-block:40px 116px}
+.hero-copy{display:flex;flex-direction:column;gap:22px}
+.eyebrow{color:var(--gold);font-size:15px;font-weight:600}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.1vw,56px);line-height:1.34;letter-spacing:-.01em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero-lead{max-width:520px;font-size:18px;color:var(--on-dark);text-wrap:pretty}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:14px;padding-top:22px;border-top:1px solid rgba(201,162,75,.45)}
+.hero-stats div{display:flex;flex-direction:column;line-height:1.35}
+.hero-stats b{font-family:var(--display);font-weight:800;font-size:30px;color:var(--lime);font-variant-numeric:tabular-nums}
+.hero-stats span{font-size:14px;color:var(--on-dark)}
+
+/* Showcase: the product is the hero. */
+.showcase{background:var(--cream);color:var(--ink);border-radius:28px;padding:12px;box-shadow:0 44px 80px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06)}
+.sc-stage{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px}
+.sc-media{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#E9EFE3;isolation:isolate}
+.sc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.045);filter:blur(8px);
+  transition:opacity 420ms ease,transform 700ms var(--ease-out),filter 420ms ease}
+.sc-media img.is-active{opacity:1;transform:none;filter:none;z-index:1}
+.sc-badge{position:absolute;z-index:2;top:14px;inset-inline-start:14px;padding:5px 12px;border-radius:999px;background:var(--gold);color:#2A1F04;font-size:13px;font-weight:700;line-height:1.5}
+.sc-rail{display:flex;flex-direction:column;gap:8px}
+.sc-thumb{position:relative;flex:1 1 0;min-height:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:#E9EFE3;cursor:pointer;opacity:.55;
+  transition:opacity 200ms ease,transform 160ms var(--ease-out),box-shadow 200ms ease}
+.sc-thumb img{width:100%;height:100%;object-fit:cover}
+.sc-thumb:active{transform:scale(.96)}
+.sc-thumb.is-active{opacity:1;box-shadow:0 0 0 2px var(--cream),0 0 0 4px var(--green-800)}
+.sc-prog{position:absolute;inset-inline:0;bottom:0;height:4px;background:var(--lime);transform:scaleX(0);transform-origin:right center}
+/* Longhands on purpose: the `animation` shorthand would reset animation-play-state and beat the pause rules below. */
+.showcase.is-playing .sc-thumb.is-active .sc-prog{animation-name:sc-progress;animation-duration:5600ms;animation-timing-function:linear;animation-fill-mode:forwards}
+.showcase.is-offscreen .sc-prog,.showcase.is-hidden .sc-prog{animation-play-state:paused}
+/* Keyboard focus inside the card holds the slide, except on the play control itself. */
+.showcase:has(:focus-visible:not(.sc-play)) .sc-prog{animation-play-state:paused}
+.sc-play{position:absolute;z-index:2;bottom:12px;inset-inline-start:12px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:999px;background:rgba(10,43,30,.62);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:transform 160ms var(--ease-out),background-color 160ms ease}
+.sc-play:active{transform:scale(.94)}
+.sc-play:focus-visible{outline-color:#fff;box-shadow:0 0 0 3px var(--green-800)}
+.sc-play svg{grid-area:1/1;transition:opacity 160ms ease,transform 160ms var(--ease-out)}
+.sc-play .i-play,.showcase:not(.is-playing) .sc-play .i-pause{opacity:0;transform:scale(.8)}
+.showcase:not(.is-playing) .sc-play .i-play{opacity:1;transform:none}
+@keyframes sc-progress{to{transform:scaleX(1)}}
+.sc-info{display:flex;flex-direction:column;gap:12px;padding:14px 10px 6px}
+.sc-cat{font-size:13px;font-weight:600;color:var(--gold-ink)}
+.sc-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.4}
+.sc-title small{font-family:var(--body);font-weight:500;font-size:14px;color:var(--muted)}
+.sc-blurb{min-height:1.6em;font-size:15px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.sc-buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-top:12px;border-top:1px solid var(--line)}
+.sc-price{display:flex;align-items:baseline;gap:8px}
+.sc-price b{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.sc-price i{font-style:normal;font-weight:600;font-size:14px}
+.sc-price s{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sc-actions{display:flex;align-items:center;gap:6px 16px}
+.sc-more{padding:10px 2px;font-size:14px;font-weight:600;color:var(--green-600);white-space:nowrap}
+/* Text swap: exit fast, enter slower; blur bridges the two states. */
+.sc-swap{transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out),filter 300ms var(--ease-out)}
+.showcase.is-swapping .sc-swap{opacity:0;transform:translateY(6px);filter:blur(3px);transition-duration:140ms}
+@media (hover:hover) and (pointer:fine){
+  .sc-thumb:hover{opacity:1}
+  .sc-play:hover{background:rgba(10,43,30,.82)}
+  .showcase:hover .sc-prog{animation-play-state:paused}
+}
+@media (max-width:980px){
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:32px 112px}
+  /* Flatten the copy column so the product card can sit right under the headline. */
+  .hero-copy{display:contents}
+  .hero .eyebrow{order:1}
+  .hero h1{order:2}
+  .showcase{order:3;width:100%;max-width:496px;justify-self:center;margin-block:10px 12px}
+  .hero-lead{order:4;max-width:none}
+  .hero-cta{order:5;margin-top:0}
+  .hero-stats{order:6;margin-top:6px}
+  .sc-blurb{min-height:3.2em}
+}
+@media (max-width:520px){
+  .sc-stage{grid-template-columns:minmax(0,1fr)}
+  .sc-rail{flex-direction:row}
+  .sc-thumb{aspect-ratio:1}
+  .sc-title{font-size:22px}
+  .hero-cta .btn{flex:1 1 auto;padding:0 16px}
+  .hero-stats{gap:14px 28px}
+  .hero-stats b{font-size:26px}
+}
+
+/* Trust strip straddles the hero edge */
+.trust{position:relative;z-index:2;margin-top:-56px}
+.trust-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border-radius:20px;box-shadow:0 0 0 1px var(--line),0 24px 44px -30px rgba(14,59,42,.45)}
+.trust-item{display:flex;align-items:center;gap:14px;padding:22px 24px}
+.trust-item+.trust-item{border-inline-start:1px solid var(--line)}
+.trust-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--green-600)}
+.trust-item b{display:block;font-size:15.5px;line-height:1.5}
+.trust-item span{display:block;font-size:13.5px;color:var(--muted);line-height:1.5}
+@media (max-width:980px){
+  .trust-in{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust-item:nth-child(3){border-inline-start:0}
+  .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:520px){
+  .trust-in{grid-template-columns:minmax(0,1fr)}
+  .trust-item+.trust-item{border-inline-start:0;border-top:1px solid var(--line)}
+  .trust-item{padding:16px 18px}
+}
+
+/* ---------- Section heads ---------- */
+.sec{padding-block:88px 8px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:30px}
+.sec-head h2,.h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.2vw,36px);line-height:1.4;text-wrap:balance}
+.sec-head p{color:var(--muted)}
+.kicker{font-size:15px;font-weight:600;color:var(--green-600)}
+
+/* ---------- Categories ---------- */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
+.cat{display:flex;align-items:center;gap:14px;padding:10px;padding-inline-end:16px;background:var(--paper);border-radius:18px;box-shadow:0 0 0 1px var(--line);
+  transition:transform 160ms var(--ease-out),box-shadow 200ms ease}
+.cat:active{transform:scale(.98)}
+.cat img{flex:none;width:68px;height:68px;border-radius:12px;object-fit:cover;background:#E9EFE3}
+.cat-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.cat-txt b{font-family:var(--display);font-weight:700;font-size:16.5px;line-height:1.5}
+.cat-txt span{font-size:13.5px;color:var(--muted)}
+.cat svg{flex:none;color:#9DB09E;transition:transform 200ms var(--ease-out),color 200ms ease}
+@media (hover:hover) and (pointer:fine){
+  .cat:hover{box-shadow:0 0 0 1.5px var(--green-500),0 14px 26px -20px rgba(14,59,42,.5)}
+  .cat:hover svg{transform:translateX(-4px);color:var(--green-600)}
+}
+
+/* ---------- Shop: tabs + grid ---------- */
+.tabs{overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding:4px 24px;margin-bottom:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs-in{position:relative;display:inline-flex;background:var(--paper);border-radius:999px;box-shadow:0 0 0 1px var(--line)}
+.tablist{display:flex;gap:2px;padding:5px}
+.tab{display:inline-flex;align-items:center;height:42px;padding:0 18px;border:0;border-radius:999px;background:none;font-weight:600;font-size:15px;color:var(--ink-2);white-space:nowrap;cursor:pointer;transition:color 150ms ease,transform 160ms var(--ease-out)}
+.tab:active{transform:scale(.97)}
+/* The active pill is a clipped duplicate of the list, so colour never lags behind the pill. */
+.tablist--on{position:absolute;inset:0;background:var(--green-800);border-radius:999px;pointer-events:none;clip-path:inset(5px 100% 5px 0 round 999px)}
+.tablist--on .tab{color:var(--cream)}
+.tabs-in.is-ready .tablist--on{transition:clip-path 300ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.tab:hover{color:var(--green-600)}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:20px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:12px;background:var(--paper);border-radius:18px;
+  transition:transform 160ms var(--ease-out),box-shadow 200ms var(--ease-out)}
+.card-media{position:relative;display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#E9EFE3}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:opacity 200ms ease,transform 300ms var(--ease-out)}
+/* Set by script only while a photo is still loading, so nothing is hidden without JS. */
+.card-media img.is-loading{opacity:0}
+.badge{position:absolute;top:10px;inset-inline-start:10px;padding:3px 10px;border-radius:999px;background:var(--gold);color:#2A1F04;font-size:12px;font-weight:700;line-height:1.6}
+.card-body{display:flex;flex-direction:column;gap:4px;padding:0 6px;flex:1}
+.card-cat{font-size:12px;font-weight:600;color:var(--gold-ink)}
+.card-name{font-size:16px;font-weight:600;line-height:1.6;min-height:3.2em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Whole card is the link target, the button stays on top. */
+.card-name a::after{content:"";position:absolute;inset:0;border-radius:18px}
+.card-name a:focus-visible{outline:0}
+.card-name a:focus-visible::after{outline:2px solid var(--focus);outline-offset:2px}
+.card-price{display:flex;align-items:baseline;gap:10px;margin-top:auto;padding-top:6px}
+.card-price b{font-family:var(--display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.card-price b i{font-style:normal;font-family:var(--body);font-weight:600;font-size:13px}
+.card-price s{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(14,59,42,.55)}
+  .card:hover .card-media img{transform:scale(1.04)}
+}
+/* Touch has no hover: answer the tap on the card link itself, not on the add button inside it. */
+.card:has(.card-name a:active){transform:scale(.98)}
+
+.add{position:relative;z-index:1;display:grid;place-items:center;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--tint);color:var(--green-800);font-size:15px;font-weight:600;cursor:pointer;
+  transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease}
+.add:active{transform:scale(.97)}
+.add>span{grid-area:1/1;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:opacity 200ms ease,transform 200ms var(--ease-out),filter 200ms ease}
+.add-done{opacity:0;transform:translateY(6px);filter:blur(2px)}
+.add.is-added{background:var(--green-500);color:#fff}
+.add.is-added .add-idle{opacity:0;transform:translateY(-6px);filter:blur(2px)}
+.add.is-added .add-done{opacity:1;transform:none;filter:none}
+.add--solid{min-height:48px;padding:0 24px;border-radius:999px;background:var(--green-800);color:var(--cream);font-family:var(--display);font-weight:700}
+@media (hover:hover) and (pointer:fine){
+  .add:not(.is-added):hover{background:#D7E6CE}
+  .add--solid:not(.is-added):hover{background:#14503A}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{padding:8px;gap:10px;border-radius:16px}
+  .card-media{border-radius:10px}
+  .card-body{padding:0 4px}
+  .card-name{font-size:14.5px}
+  .card-price{flex-wrap:wrap;gap:0 8px}
+  .card-price b{font-size:16px}
+  .badge{top:8px;inset-inline-start:8px;padding:2px 8px;font-size:11px}
+  .add{padding:0 8px;font-size:14px}
+  .cat img{width:56px;height:56px}
+}
+.grid-more{display:flex;justify-content:center;margin-top:28px}
+.more{display:inline-flex;align-items:center;gap:8px;padding:10px 4px;font-weight:600;color:var(--green-600)}
+.more svg{transition:transform 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.more:hover svg{transform:translateX(-4px)}}
+
+/* ---------- Honey offer band ---------- */
+.offer{margin-top:88px}
+.offer-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 56px;align-items:center;padding:48px 56px;border-radius:28px;color:var(--cream);
+  background:radial-gradient(560px 320px at 12% 50%,rgba(201,162,75,.22),transparent 70%),var(--green-800);overflow:hidden}
+.offer-txt{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.offer-txt .eyebrow{font-size:14px}
+.offer-txt p:not(.eyebrow){max-width:480px;color:var(--on-dark)}
+.jars{display:flex;align-items:center;padding-inline:14px}
+.jar{position:relative;width:148px;aspect-ratio:1;border-radius:22px;box-shadow:0 0 0 4px var(--green-800),0 18px 30px -16px rgba(0,0,0,.7)}
+.jar img{width:100%;height:100%;object-fit:cover;border-radius:22px}
+.jar+.jar{margin-inline-start:-26px}
+.jar:nth-child(1){transform:rotate(4deg)}
+.jar:nth-child(2){transform:rotate(-3deg) translateY(10px)}
+.jar:nth-child(3){transform:rotate(3deg) translateY(-4px)}
+.jar:nth-child(4){transform:rotate(-5deg) translateY(8px)}
+.jar-gift{position:absolute;top:-12px;inset-inline-end:-10px;padding:4px 14px;border-radius:999px;background:var(--gold);color:#2A1F04;font-family:var(--display);font-weight:700;font-size:14px;transform:rotate(-6deg)}
+/* The offer explains itself: three jars arrive, a beat, then the fourth and its gift tag.
+   `translate`/`scale` are used so the resting `transform: rotate()` stays untouched. */
+.js .offer-in:not(.is-in) .jar{opacity:0;translate:0 14px}
+.js .offer-in:not(.is-in) .jar-gift{opacity:0;scale:.8}
+.offer-in.is-in .jar{transition:opacity 500ms var(--ease-out),translate 500ms var(--ease-out)}
+.offer-in.is-in .jar:nth-child(2){transition-delay:60ms}
+.offer-in.is-in .jar:nth-child(3){transition-delay:110ms}
+.offer-in.is-in .jar:nth-child(4){transition-delay:260ms}
+.offer-in.is-in .jar-gift{transition:opacity 240ms var(--ease-out),scale 240ms var(--ease-out);transition-delay:520ms}
+@media (max-width:980px){
+  .offer-in{grid-template-columns:minmax(0,1fr);padding:40px 28px}
+  .jars{justify-content:center;padding-block:10px}
+  .jar{width:min(22vw,148px);border-radius:18px}
+  .jar img{border-radius:18px}
+  .jar+.jar{margin-inline-start:-4vw}
+}
+
+/* ---------- Consult ---------- */
+.consult{margin-top:96px;background:var(--tint)}
+.consult-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:56px;align-items:start;padding-block:96px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.goals{display:flex;flex-wrap:wrap;gap:10px}
+.goal{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--green-800);box-shadow:inset 0 0 0 1.5px #7FA07C;font-size:15px;font-weight:600;cursor:pointer;
+  transition:transform 160ms var(--ease-out),background-color 160ms ease,color 160ms ease,box-shadow 160ms ease}
+.goal:active{transform:scale(.97)}
+.goal[aria-pressed="true"]{background:var(--green-800);color:var(--cream);box-shadow:inset 0 0 0 1.5px var(--green-800)}
+@media (hover:hover) and (pointer:fine){.goal[aria-pressed="false"]:hover{box-shadow:inset 0 0 0 1.5px var(--green-800)}}
+.note{font-size:14px;color:var(--ink-2)}
+/* Picking a goal rewrites this line: a short blur-masked swap makes the result of the press visible. */
+.wa-text{transition:opacity 200ms var(--ease-out),filter 200ms var(--ease-out)}
+.wa-text.is-swapping{opacity:0;filter:blur(2px);transition-duration:120ms}
+.todo{font-size:14px;color:var(--gold-ink)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.steps li{display:flex;gap:20px;padding:22px 0;border-top:1px solid #B9CDB2}
+.steps li:last-child{border-bottom:1px solid #B9CDB2}
+.steps .num{font-weight:800;font-size:28px;line-height:1.2;color:var(--green-600);min-width:34px}
+.steps strong{display:block;font-size:18px}
+.steps span:not(.num){color:var(--ink-2)}
+
+/* ---------- Story ---------- */
+.story{background:var(--green-800);color:var(--cream)}
+.story-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:64px;align-items:center;padding-block:96px}
+.portrait{aspect-ratio:4/5;width:100%;max-width:380px;justify-self:center;margin:0;border-radius:18px;overflow:hidden;background:var(--green-900);box-shadow:0 0 0 1px rgba(201,162,75,.45),0 40px 70px -40px rgba(0,0,0,.8)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.story .eyebrow{font-size:15px}
+.story-p{max-width:560px;font-size:17px;color:var(--on-dark);text-wrap:pretty}
+.quote{margin:8px 0 0;padding-top:24px;border-top:1px solid rgba(201,162,75,.6);display:flex;flex-direction:column;gap:10px}
+.quote p{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.6;color:var(--lime)}
+.quote footer{font-size:15px;color:var(--on-dark)}
+.values{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.values span{padding:6px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:14px}
+
+/* ---------- Branch ---------- */
+.branch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:48px;align-items:stretch;padding-block:96px}
+.branch-offer{padding:14px 18px;border-radius:12px;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.contacts{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:17px}
+.contacts a{padding:8px 0}
+.map{position:relative;min-height:340px;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(135deg,#E7EFE1 0 10px,#DDE8D6 10px 20px);box-shadow:0 0 0 1px var(--line)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--green-900);color:var(--on-dark)}
+.foot-in{display:flex;flex-direction:column;gap:44px;padding-block:56px 28px}
+.partner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-bottom:40px;border-bottom:1px solid rgba(201,162,75,.4)}
+.partner p{max-width:640px;font-family:var(--display);font-weight:500;font-size:20px;line-height:1.7;color:var(--cream)}
+.foot-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:32px}
+.foot-col{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.foot-col strong{color:var(--cream);margin-bottom:6px}
+.foot-col a,.foot-col span{padding:9px 0}
+.legal{padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:13px}
+
+/* ---------- Motion ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes settle{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.rise{animation:rise 700ms var(--ease-out) both;animation-delay:var(--d,0ms)}
+.settle{animation:settle 900ms var(--ease-out) both;animation-delay:var(--d,0ms)}
+
+/* Scroll reveals only hide content when JS is there to show it again. */
+.js .reveal{opacity:0;transform:translateY(14px)}
+.js .reveal.is-in{opacity:1;transform:none;transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out)}
+.js [data-stagger]:not(.is-in)>*{opacity:0}
+/* Paper has no scroll position: never print content that is still waiting to be revealed. */
+@media print{
+  .js .reveal,.js [data-stagger]:not(.is-in)>*,.js .offer-in:not(.is-in) .jar,.js .offer-in:not(.is-in) .jar-gift{opacity:1!important;transform:none!important;translate:none!important;scale:none!important}
+}
+
+/* Reduced motion: keep the fades that aid comprehension, drop the movement. */
+@media (prefers-reduced-motion:reduce){
+  .rise,.settle{animation:fade 300ms ease both;animation-delay:0ms}
+  .js .reveal{transform:none}
+  .js .reveal.is-in{transition:opacity 300ms ease}
+  .btn,.cart,.cat,.card,.goal,.add,.sc-thumb{transition-property:background-color,color,box-shadow,opacity}
+  .btn:active,.cart:active,.cat:active,.goal:active,.add:active,.sc-thumb:active,.tab:active,.sc-play:active{transform:none}
+  .card:hover{transform:none}
+  .card:has(.card-name a:active){transform:none;opacity:.9}
+  .card:hover .card-media img{transform:none}
+  .sc-media img{transform:none;filter:none;transition:opacity 300ms ease}
+  .sc-swap{transition:opacity 200ms ease}
+  .showcase.is-swapping .sc-swap{transform:none;filter:none}
+  .add>span{transition:opacity 200ms ease;transform:none!important;filter:none!important}
+  .tabs-in.is-ready .tablist--on{transition:none}
+  .cat svg,.more svg{transition:none}
+  .wa-text.is-swapping{filter:none}
+  .js .offer-in:not(.is-in) .jar{translate:none}
+  .js .offer-in:not(.is-in) .jar-gift{scale:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<div id="top" class="topbar">الدفع عند الاستلام · توصيل لكل محافظات مصر لحد باب البيت</div>
+
+<nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+  <div class="wrap nav-in">
+    <a class="logo lnk" href="#top" aria-label="شيتاكي — الرئيسية">
+      <img src="img/brand/logo.webp" alt="" width="329" height="192">
+    </a>
+    <div class="nav-links">
+      <a class="lnk" href="#categories">الأقسام</a>
+      <a class="lnk" href="#shop" data-tab="best">الأكثر مبيعاً</a>
+      <a class="lnk" href="#shop" data-tab="offers">العروض</a>
+      <a class="lnk" href="#consult">الاستشارات</a>
+      <a class="lnk" href="#story">قصتنا</a>
+      <a class="lnk" href="#branch">الفرع</a>
+    </div>
+    <button type="button" class="cart" id="cart" aria-label="السلة، فاضية">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span>السلة</span>
+      <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow rise">علامة مصرية من 2018 · من الطبيعة لبيتك</p>
+      <h1 class="rise" style="--d:60ms">عسل وأعشاب ومكملات،<br><em>مختارة بعناية.</em></h1>
+      <p class="hero-lead rise" style="--d:120ms">عسل جبلي، ماتشا يابانية، زيوت خام، مقطرات عشبية وبهارات جلوتين فري. بتوصلك لحد باب البيت، وتدفع عند الاستلام.</p>
+      <div class="hero-cta rise" style="--d:180ms">
+        <a class="btn btn--lime" href="#shop" data-tab="best">
+          <span>تسوّق المنتجات</span>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#shop" data-tab="offers">شوف العروض</a>
+      </div>
+      <div class="hero-stats rise" style="--d:240ms">
+        <div><b id="stat-products">345</b><span>منتج طبيعي</span></div>
+        <div><b id="stat-cats">15</b><span>قسم</span></div>
+        <div><b id="stat-offers">84</b><span>منتج عليه خصم</span></div>
+      </div>
+    </div>
+
+    <section class="showcase settle" id="showcase" style="--d:140ms" aria-roledescription="carousel" aria-label="منتجات مختارة">
+      <div class="sc-stage">
+        <div class="sc-media" id="sc-media">
+          <span class="sc-badge sc-swap" id="sc-badge"></span>
+          <button type="button" class="sc-play" id="sc-play" aria-label="إيقاف العرض التلقائي">
+            <svg class="i-pause" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+            <svg class="i-play" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.500-7.500a1 1 0 0 0 0-1.720L8.500 3.640A1 1 0 0 0 7 4.500z"/></svg>
+          </button>
+        </div>
+        <div class="sc-rail" id="sc-rail" role="group" aria-label="اختار منتج"></div>
+      </div>
+      <div class="sc-info" id="sc-info" aria-live="off">
+        <div class="sc-swap">
+          <span class="sc-cat" id="sc-cat"></span>
+          <h2 class="sc-title"><span id="sc-name"></span><small id="sc-size"></small></h2>
+          <p class="sc-blurb" id="sc-blurb"></p>
+        </div>
+        <div class="sc-buy">
+          <div class="sc-price sc-swap">
+            <b id="sc-price"></b><i>ج.م</i>
+            <s id="sc-was"></s>
+          </div>
+          <div class="sc-actions">
+            <a class="sc-more lnk" id="sc-more" href="#shop">تفاصيل المنتج</a>
+            <button type="button" class="add add--solid" id="sc-add">
+              <span class="add-idle">أضف للسلة</span>
+              <span class="add-done" aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>في السلة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</header>
+
+<div class="trust wrap rise" style="--d:320ms">
+  <div class="trust-in">
+    <div class="trust-item">
+      <span class="trust-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></span>
+      <div><b>الدفع عند الاستلام</b><span>ادفع لما طلبك يوصلك</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11v10H10zM10 9H6l-3 3.5V16h7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+      <div><b>توصيل لكل محافظات مصر</b><span>لحد باب البيت</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg></span>
+      <div><b>اسألنا قبل ما تطلب</b><span>على واتساب وماسنجر</span></div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6 0-9 0-12"/><path d="M12 13c-4.5 0-7-2.5-7-7 4.5 0 7 2.500 7 7z"/><path d="M12 10c0-3.600 2-6 6-6 0 3.600-2 6-6 6z"/></svg></span>
+      <div><b>علامة مصرية من 2018</b><span>بازارات ومعارض ومؤتمرات</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="categories" class="sec wrap">
+  <div class="sec-head reveal">
+    <h2>تسوّق حسب القسم</h2>
+    <p><span id="cats-count">15</span> قسم، من المكملات لحد البهارات الجلوتين فري.</p>
+  </div>
+  <div class="cats" id="cats" data-stagger></div>
+</section>
+
+<section id="shop" class="sec wrap">
+  <div class="sec-head reveal">
+    <h2>مختارات من المتجر</h2>
+    <a class="more lnk" href="#categories">
+      <span>كل الأقسام</span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+  </div>
+  <div class="tabs reveal" id="tabs">
+    <div class="tabs-in" id="tabs-in">
+      <div class="tablist" id="tablist" role="tablist" aria-label="تصفية المنتجات"></div>
+      <div class="tablist tablist--on" id="tablist-on" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="grid reveal" id="grid" role="tabpanel" tabindex="-1"></div>
+  <div class="grid-more">
+    <a class="more lnk" id="grid-more" href="#categories">
+      <span id="grid-more-txt">تصفّح كل الأقسام</span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="offer wrap" aria-labelledby="offer-h">
+  <div class="offer-in reveal">
+    <div class="offer-txt">
+      <p class="eyebrow">عروض افتتاح الفرع الجديد</p>
+      <h2 class="h2" id="offer-h">اختاري 3 أنواع عسل، والرابع هدية.</h2>
+      <p>سدر جبلي، زعتر ليبي، كمون أسود، أعشاب جبلية وغيرها. <span id="honey-count">21</span> نوع عسل طبيعي تختاري منهم.</p>
+      <a class="btn btn--lime" href="#shop" data-tab="honey" style="margin-top:6px">
+        <span>شوفي أنواع العسل</span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+    </div>
+    <div class="jars" aria-hidden="true">
+      <div class="jar"><img src="img/p/1318.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+      <div class="jar"><img src="img/p/1330.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+      <div class="jar"><img src="img/p/1328.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div>
+      <div class="jar"><img src="img/p/1326.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="jar-gift">هدية</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="consult" class="consult">
+  <div class="wrap consult-in">
+    <div class="stack reveal">
+      <p class="kicker">خدمة الاستشارات</p>
+      <h2 class="h2">مش عارف تختار؟ قولّنا هدفك، ونرشّحلك اللي يناسبك.</h2>
+      <p style="max-width:500px;color:var(--ink-2);font-size:17px">استشارات تغذية وصحة على واتساب وماسنجر، وكمان في الفرع. وتقدر تسألنا عن أي منتج قبل ما تطلب.</p>
+      <p id="goal-label" style="margin-top:10px;font-weight:600">اختار هدفك:</p>
+      <div class="goals" id="goals" role="group" aria-labelledby="goal-label"></div>
+      <a class="btn btn--green" id="wa" href="https://wa.me/201026269640" style="align-self:flex-start;margin-top:10px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        <span>ابدأ استشارتك على واتساب</span>
+      </a>
+      <p class="note">الرسالة اللي هتتبعت: «<span class="wa-text" id="wa-text">عايز استشارة عن: تخسيس</span>»</p>
+      <p class="todo">[الاستشارة مجانية ولا بمقابل؟ · مواعيد الرد]</p>
+    </div>
+    <ol class="steps reveal">
+      <li><span class="num">1</span><div><strong>تبعتلنا طلبك</strong><span>اكتب إنك عايز نصايح غذائية، على واتساب أو ماسنجر.</span></div></li>
+      <li><span class="num">2</span><div><strong>نسألك عن هدفك</strong><span>تخسيس، نشاط، ولا صحة عامة.</span></div></li>
+      <li><span class="num">3</span><div><strong>نعرف اللي ما بتحبوش</strong><span>الأكلات اللي عايز تتجنبها أو مش بتحبها.</span></div></li>
+      <li><span class="num">4</span><div><strong>خطة مبدئية ومتابعة</strong><span>خطة غذائية متوازنة مبدئية، وبعدها متابعة ورد على أسئلتك.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="story" class="story">
+  <div class="wrap story-in">
+    <div class="portrait reveal"><img src="img/brand/founder.webp" alt="د. فاطمة جمال، المؤسس والمدير التنفيذي لشيتاكي، في إحدى الفعاليات" width="760" height="950" loading="lazy" decoding="async"></div>
+    <div class="stack reveal" style="gap:20px">
+      <p class="eyebrow">رسالة المؤسس</p>
+      <h2 class="h2">بدأنا في 2018 من البازارات، وسمعنا الناس الأول.</h2>
+      <p class="story-p">شيتاكي بدأت بخطوات بسيطة: بحث مستمر، ووجود مباشر مع العملاء في البازارات والفعاليات والمؤتمرات. واتعلمنا إن النجاح مش بمنتج كويس بس، لكن ببناء الثقة وتقديم المعرفة والالتزام بخدمة العميل.</p>
+      <blockquote class="quote">
+        <p>«مرحباً بكم في شيتاكي... حيث تبدأ رحلة الصحة بثقة»</p>
+        <footer>د. فاطمة جمال، المؤسس والمدير التنفيذي · 16 ألف متابع على فيسبوك</footer>
+      </blockquote>
+      <div class="values">
+        <span>الجودة</span><span>الثقة</span><span>الشفافية</span><span>الابتكار</span><span>الالتزام</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="branch" class="wrap branch">
+  <div class="stack reveal">
+    <p class="kicker">الفرع</p>
+    <h2 class="h2">زورنا في العبور</h2>
+    <p style="font-size:17px;color:var(--ink-2)">مدينة العبور، الحي التاسع، منطقة عباس العقاد<br><span class="todo" style="font-size:inherit">[مواعيد العمل]</span></p>
+    <p class="branch-offer"><strong>عروض افتتاح الفرع الجديد:</strong> اختاري 3 أنواع عسل والرابع هدية.</p>
+    <div class="contacts">
+      <a class="lnk" href="https://wa.me/201026269640">واتساب: <strong dir="ltr">01026269640</strong></a>
+      <a class="lnk" href="tel:+201044705350">اتصال: <strong dir="ltr">01044705350</strong></a>
+    </div>
+    <a class="btn btn--outline" href="https://maps.google.com/?q=30.215385,31.453091" style="align-self:flex-start">افتح على الخريطة</a>
+  </div>
+  <div class="map reveal">
+    <iframe title="خريطة موقع فرع شيتاكي في العبور" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=30.215385,31.453091&z=15&hl=ar&output=embed"></iframe>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="partner">
+      <p>بنكبر بفروع ووكلاء وموزعين، وبندوّر على شركاء نجاح يؤمنوا بالنمو المستدام.</p>
+      <a class="btn btn--ghost" href="#top" style="min-height:48px;padding:0 22px">الشراكة والاستثمار</a>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <span style="padding:0;font-family:var(--display);font-weight:800;font-size:24px;color:var(--cream)">شيتاكي</span>
+        <span style="font-size:14px;max-width:260px">في شيتاكي نؤمن بأن الصحة تبدأ من الطبيعة.</span>
+      </div>
+      <div class="foot-col">
+        <strong>تسوّق</strong>
+        <a class="lnk" href="#categories">كل الأقسام</a>
+        <a class="lnk" href="#shop" data-tab="best">الأكثر مبيعاً</a>
+        <a class="lnk" href="#shop" data-tab="offers">العروض</a>
+        <a class="lnk" href="#consult">الاستشارات</a>
+      </div>
+      <div class="foot-col">
+        <strong>السياسات</strong>
+        <a class="lnk" href="#top">الشحن والتوصيل</a>
+        <a class="lnk" href="#top">الاسترجاع</a>
+        <a class="lnk" href="#top">الخصوصية</a>
+      </div>
+      <div class="foot-col">
+        <strong>تواصل</strong>
+        <a class="lnk" dir="ltr" href="mailto:info@shiitakee.com" style="text-align:right">info@shiitakee.com</a>
+        <a class="lnk" href="https://facebook.com/profile.php?id=61551621464440">فيسبوك</a>
+        <span>إنستجرام · تيك توك</span>
+      </div>
+    </div>
+    <p class="legal">© 2026 شيتاكي · سجل تجاري وبطاقة ضريبية</p>
+  </div>
+</footer>
+
+<div class="sr-only" id="live" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.SHIITAKE;
+  if (!D) return;
+
+  var P = D.products;
+  var EASE = "cubic-bezier(.23,1,.32,1)";
+  var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reduce = reduceMq.matches;
+  var onReduce = [];
+  var mqChange = function () {
+    reduce = reduceMq.matches;
+    onReduce.forEach(function (fn) { fn(reduce); });
+  };
+  if (reduceMq.addEventListener) reduceMq.addEventListener("change", mqChange);
+  else if (reduceMq.addListener) reduceMq.addListener(mqChange);
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return Number(n).toLocaleString("en-US"); };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var ARROW = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>';
+  var CHECK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  /* ---------- Stats (kept in sync with the data file) ---------- */
+  if (D.stats) {
+    $("stat-products").textContent = fmt(D.stats.products);
+    $("stat-cats").textContent = fmt(D.stats.cats);
+    $("stat-offers").textContent = fmt(D.stats.offers);
+    $("cats-count").textContent = fmt(D.stats.cats);
+  }
+
+  /* ---------- Cart (front-end demo state) ---------- */
+  var cartBtn = $("cart"), cartCount = $("cart-count"), live = $("live"), cartN = 0, pulse = null;
+  function addToCart(id, btn) {
+    var p = P[id];
+    if (!p) return;
+    cartN += 1;
+    cartCount.textContent = cartN;
+    cartBtn.classList.add("has-items");
+    cartBtn.setAttribute("aria-label", "السلة، " + cartN + " منتج");
+    /* The count keeps the message unique, so adding the same product twice is announced twice. */
+    live.textContent = "اتضاف «" + p.name + "» للسلة. في السلة دلوقتي " + cartN + " منتج";
+    if (!reduce && cartCount.animate) {
+      if (pulse) pulse.cancel();
+      pulse = cartCount.animate([{ transform: "scale(1.35)" }, { transform: "scale(1)" }], { duration: 280, easing: EASE });
+    }
+    if (btn) {
+      btn.classList.add("is-added");
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.classList.remove("is-added"); }, 1700);
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-add]");
+    if (b) addToCart(b.getAttribute("data-add"), b);
+  });
+
+  /* ---------- Hero showcase ---------- */
+  (function () {
+    var sc = $("showcase"), media = $("sc-media"), rail = $("sc-rail"), info = $("sc-info");
+    var badge = $("sc-badge"), addBtn = $("sc-add"), playBtn = $("sc-play");
+    var items = D.hero.filter(function (h) { return P[h.id]; });
+    if (!items.length) return;
+    var idx = -1, swapT = 0, imgs = [], thumbs = [];
+
+    items.forEach(function (h, i) {
+      var img = new Image();
+      img.alt = "";
+      img.width = 1000; img.height = 1000;
+      img.decoding = "async";
+      /* Only the first photo loads up front; the rest follow once the page has loaded. */
+      if (i === 0) { img.fetchPriority = "high"; img.src = "img/hero/" + h.id + ".webp"; }
+      else img.setAttribute("data-src", "img/hero/" + h.id + ".webp");
+      media.insertBefore(img, badge);
+      imgs.push(img);
+
+      var t = document.createElement("button");
+      t.type = "button";
+      t.className = "sc-thumb";
+      t.setAttribute("aria-label", h.title + " " + h.size);
+      t.setAttribute("aria-pressed", "false");
+      t.innerHTML = '<img src="img/c/' + h.id + '.webp" alt="" width="192" height="192" decoding="async"><span class="sc-prog"></span>';
+      t.addEventListener("click", function () { show(i, true); });
+      /* The progress bar is the timer: when it finishes, advance. Pausing the bar pauses the carousel. */
+      t.querySelector(".sc-prog").addEventListener("animationend", function () {
+        if (sc.classList.contains("is-playing")) show((idx + 1) % items.length, false);
+      });
+      rail.appendChild(t);
+      thumbs.push(t);
+    });
+
+    function ensure(i) {
+      var im = imgs[i], src = im && im.getAttribute("data-src");
+      if (src) { im.src = src; im.removeAttribute("data-src"); }
+    }
+
+    function setPlaying(on) {
+      sc.classList.toggle("is-playing", on);
+      playBtn.setAttribute("aria-label", on ? "إيقاف العرض التلقائي" : "تشغيل العرض التلقائي");
+      /* Auto-advance stays silent; once it is stopped, changes are announced. */
+      info.setAttribute("aria-live", on ? "off" : "polite");
+    }
+
+    function fill(h) {
+      var p = P[h.id];
+      $("sc-cat").textContent = p.cat;
+      $("sc-name").textContent = h.title;
+      $("sc-size").textContent = h.size;
+      $("sc-blurb").textContent = h.blurb;
+      $("sc-price").textContent = fmt(p.price);
+      var was = $("sc-was");
+      was.textContent = p.was ? fmt(p.was) : "";
+      was.hidden = !p.was;
+      badge.textContent = p.pct ? "خصم " + p.pct + "%" : "";
+      badge.hidden = !p.pct;
+      $("sc-more").href = p.url;
+      addBtn.setAttribute("data-add", h.id);
+      addBtn.setAttribute("aria-label", "أضف " + h.title + " للسلة");
+      clearTimeout(addBtn._t);
+      addBtn.classList.remove("is-added");
+    }
+
+    function show(i, byUser) {
+      /* The user took control: stop auto-advancing. */
+      if (byUser) setPlaying(false);
+      if (i === idx) return;
+      var first = idx === -1;
+      idx = i;
+      ensure(i);
+      ensure((i + 1) % items.length);
+      imgs.forEach(function (im, n) {
+        im.classList.toggle("is-active", n === i);
+        /* Hidden slides stay out of the accessibility tree. */
+        im.alt = n === i ? items[n].title + " " + items[n].size : "";
+      });
+      thumbs.forEach(function (t, n) {
+        t.classList.toggle("is-active", n === i);
+        t.setAttribute("aria-pressed", n === i ? "true" : "false");
+      });
+      clearTimeout(swapT);
+      if (first || reduce) { sc.classList.remove("is-swapping"); fill(items[i]); return; }
+      sc.classList.add("is-swapping");
+      swapT = setTimeout(function () {
+        fill(items[i]);
+        sc.classList.remove("is-swapping");
+      }, 150);
+    }
+
+    show(0, false);
+    setPlaying(!reduce && items.length > 1);
+    if (items.length < 2) playBtn.hidden = true;
+    playBtn.addEventListener("click", function () {
+      setPlaying(!sc.classList.contains("is-playing"));
+    });
+    onReduce.push(function (on) { if (on) setPlaying(false); });
+    var loadRest = function () { items.forEach(function (_, i) { ensure(i); }); };
+    if (document.readyState === "complete") loadRest();
+    else window.addEventListener("load", loadRest);
+
+    /* Invisible edge cases: don't advance while the tab is hidden or the hero is off screen. */
+    var syncHidden = function () { sc.classList.toggle("is-hidden", document.hidden); };
+    document.addEventListener("visibilitychange", syncHidden);
+    syncHidden(); /* the page may have been opened in a background tab */
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        sc.classList.toggle("is-offscreen", !en[0].isIntersecting);
+      }, { threshold: 0.35 }).observe(sc);
+    }
+  })();
+
+  /* ---------- Categories ---------- */
+  (function () {
+    var box = $("cats");
+    box.innerHTML = D.cats.map(function (c) {
+      return '<a class="cat" href="' + esc(c.url) + '">' +
+        '<img src="img/c/' + c.img + '.webp" alt="" width="192" height="192" loading="lazy" decoding="async">' +
+        '<span class="cat-txt"><b>' + esc(c.name) + '</b><span><span class="num">' + fmt(c.count) + '</span> منتج</span></span>' +
+        ARROW + '</a>';
+    }).join("");
+    var honey = D.cats.filter(function (c) { return c.id === "110"; })[0];
+    if (honey) $("honey-count").textContent = fmt(honey.count);
+  })();
+
+  /* ---------- Shop tabs + grid ---------- */
+  var selectTab = (function () {
+    var wrap = $("tabs"), inner = $("tabs-in"), list = $("tablist"), on = $("tablist-on"), grid = $("grid");
+    var more = $("grid-more"), moreTxt = $("grid-more-txt");
+    var btns = [], cur = null;
+    /* Non-uniform stagger: quick at the start, tightening as the row fills. */
+    var DELAYS = [0, 26, 50, 70, 88, 102, 114, 124];
+
+    D.tabs.forEach(function (t) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tab";
+      b.id = "tab-" + t.key;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", "grid");
+      b.setAttribute("aria-selected", "false");
+      b.tabIndex = -1;
+      b.textContent = t.label;
+      b.addEventListener("click", function () { select(t.key, { animate: true }); });
+      list.appendChild(b);
+      btns.push(b);
+      var s = document.createElement("span");
+      s.className = "tab";
+      s.textContent = t.label;
+      on.appendChild(s);
+    });
+
+    list.addEventListener("keydown", function (e) {
+      var i = btns.indexOf(document.activeElement);
+      if (i < 0) return;
+      var n = -1;
+      if (e.key === "ArrowLeft") n = (i + 1) % btns.length;           /* RTL: left is forward */
+      else if (e.key === "ArrowRight") n = (i - 1 + btns.length) % btns.length;
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = btns.length - 1;
+      if (n < 0) return;
+      e.preventDefault();
+      /* Keyboard-driven changes are instant: no stagger to wait through. */
+      select(D.tabs[n].key, { animate: false });
+      btns[n].focus();
+    });
+
+    function card(id) {
+      var p = P[id];
+      if (!p) return "";
+      return '<article class="card">' +
+        '<div class="card-media"><img src="img/p/' + p.id + '.webp" alt="" width="640" height="640" loading="lazy" decoding="async">' +
+        (p.pct ? '<span class="badge">خصم ' + p.pct + '%</span>' : "") + '</div>' +
+        '<div class="card-body"><span class="card-cat">' + esc(p.cat) + '</span>' +
+        '<h3 class="card-name"><a href="' + esc(p.url) + '">' + esc(p.name) + '</a></h3>' +
+        '<div class="card-price"><b>' + fmt(p.price) + ' <i>ج.م</i></b>' +
+        (p.was ? '<s><span class="sr-only">السعر قبل الخصم </span>' + fmt(p.was) + '</s>' : "") + '</div></div>' +
+        '<button type="button" class="add" data-add="' + p.id + '" aria-label="أضف ' + esc(p.name) + ' للسلة">' +
+        '<span class="add-idle">أضف للسلة</span><span class="add-done" aria-hidden="true">' + CHECK + 'في السلة</span></button>' +
+        '</article>';
+    }
+
+    /* A photo that is still loading fades in when it lands; one that is already there is left alone. */
+    function fadeOnLoad(img) {
+      if (img.complete) return;
+      img.classList.add("is-loading");
+      var done = function () { img.classList.remove("is-loading"); };
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
+    }
+
+    function placePill() {
+      var b = btns[indexOf(cur)];
+      if (!b) return;
+      var br = b.getBoundingClientRect(), ir = inner.getBoundingClientRect();
+      var l = (br.left - ir.left).toFixed(2), r = (ir.right - br.right).toFixed(2);
+      on.style.clipPath = "inset(5px " + r + "px 5px " + l + "px round 999px)";
+    }
+    function indexOf(key) {
+      for (var i = 0; i < D.tabs.length; i++) if (D.tabs[i].key === key) return i;
+      return -1;
+    }
+
+    function select(key, opts) {
+      var i = indexOf(key);
+      if (i < 0) return;
+      var t = D.tabs[i], changed = key !== cur;
+      cur = key;
+      btns.forEach(function (b, n) {
+        b.setAttribute("aria-selected", n === i ? "true" : "false");
+        b.tabIndex = n === i ? 0 : -1;
+      });
+      grid.setAttribute("aria-labelledby", "tab-" + key);
+      placePill();
+
+      /* Keep the active tab in view when the list scrolls on small screens. */
+      var br = btns[i].getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+      if (br.left < wr.left + 16 || br.right > wr.right - 16) {
+        wrap.scrollBy({ left: br.left + br.width / 2 - (wr.left + wr.width / 2), behavior: reduce ? "auto" : "smooth" });
+      }
+
+      if (!changed) return;
+      grid.innerHTML = t.ids.map(card).join("");
+      Array.prototype.forEach.call(grid.querySelectorAll(".card-media img"), fadeOnLoad);
+      if (t.url) {
+        more.href = t.url;
+        moreTxt.textContent = "كل منتجات قسم " + (t.cat || t.label);
+      } else {
+        more.href = "#categories";
+        moreTxt.textContent = "تصفّح كل الأقسام";
+      }
+      if (opts && opts.animate && !reduce && grid.animate) {
+        Array.prototype.forEach.call(grid.children, function (el, n) {
+          el.animate(
+            [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
+            { duration: 260, delay: DELAYS[Math.min(n, DELAYS.length - 1)], easing: EASE, fill: "backwards" }
+          );
+        });
+      }
+    }
+
+    select(D.tabs[0].key, { animate: false });
+    /* Enable the pill transition only after its first placement, so it never slides in on load. */
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { inner.classList.add("is-ready"); });
+    });
+    /* Tab widths change when the webfont lands or the viewport resizes. */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
+    if ("ResizeObserver" in window) new ResizeObserver(placePill).observe(inner);
+    else window.addEventListener("resize", placePill);
+
+    return select;
+  })();
+
+  /* Links like "شوف العروض" jump to the shop with the right tab already selected. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-tab]");
+    if (a) selectTab(a.getAttribute("data-tab"), { animate: false });
+  });
+
+  /* ---------- Consultation goals ---------- */
+  (function () {
+    var box = $("goals"), wa = $("wa"), waText = $("wa-text");
+    var goals = ["تخسيس", "زيادة وزن", "مناعة", "طاقة", "بدائل صحية", "تغذية علاجية"];
+    var swapT = 0;
+    function pick(g, instant) {
+      Array.prototype.forEach.call(box.children, function (b) {
+        b.setAttribute("aria-pressed", b.textContent === g ? "true" : "false");
+      });
+      var text = "عايز استشارة عن: " + g;
+      /* The link is right immediately; only the visible preview crossfades. */
+      wa.href = "https://wa.me/201026269640?text=" + encodeURIComponent(text);
+      clearTimeout(swapT);
+      if (instant || reduce) { waText.textContent = text; waText.classList.remove("is-swapping"); return; }
+      waText.classList.add("is-swapping");
+      swapT = setTimeout(function () {
+        waText.textContent = text;
+        waText.classList.remove("is-swapping");
+      }, 120);
+    }
+    goals.forEach(function (g) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "goal";
+      b.textContent = g;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { pick(g, false); });
+      box.appendChild(b);
+    });
+    pick(goals[0], true);
+  })();
+})();
+</script>
+<script>
+/* Kept separate from the product script: whatever happens above, nothing stays hidden. */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)"); /* read live, the setting can change while the page is open */
+  var EASE = "cubic-bezier(.23,1,.32,1)";
+
+  /* ---------- Sticky nav shadow ---------- */
+  (function () {
+    var nav = $("nav"), top = $("top");
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (en) {
+      nav.classList.toggle("is-stuck", !en[0].isIntersecting);
+    }).observe(top);
+  })();
+
+  /* ---------- Scroll reveals (once, never blocking) ---------- */
+  (function () {
+    var els = document.querySelectorAll(".reveal,[data-stagger]");
+    if (!("IntersectionObserver" in window)) {
+      Array.prototype.forEach.call(els, function (el) { el.classList.add("is-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        el.classList.add("is-in");
+        if (el.hasAttribute("data-stagger") && !reduceMq.matches && el.animate) {
+          Array.prototype.forEach.call(el.children, function (c, n) {
+            c.animate(
+              [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }],
+              { duration: 520, delay: Math.min(n * 32, 320), easing: EASE, fill: "backwards" }
+            );
+          });
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    Array.prototype.forEach.call(els, function (el) { io.observe(el); });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -15,8 +15,11 @@ from apps.accounts.api.serializers import (
     PasswordResetVerifySerializer,
     PasswordResetConfirmSerializer,
     PasswordChangeSerializer,
+    PasswordResetResendSerializer,
 )
 from apps.accounts.phone import mask_phone
+from apps.accounts.services.password import resend_password_reset
+from apps.accounts.throttles import AuthPasswordThrottle
 from apps.accounts.services import (
     signup_user,
     authenticate_user,
@@ -97,6 +100,7 @@ class LogoutView(APIView):
 
 class PasswordForgotView(APIView):
     permission_classes = [AllowAny]
+    throttle_classes = [AuthPasswordThrottle]
 
     def post(self, request):
         serializer = PasswordForgotSerializer(data=request.data)
@@ -108,6 +112,7 @@ class PasswordForgotView(APIView):
 
 class PasswordResetVerifyView(APIView):
     permission_classes = [AllowAny]
+    throttle_classes = [AuthPasswordThrottle]
 
     def post(self, request):
         serializer = PasswordResetVerifySerializer(data=request.data)
@@ -124,6 +129,20 @@ class PasswordResetVerifyView(APIView):
             )
         except ValidationError as exc:
             return validation_error_response(exc)
+
+
+class PasswordResetResendView(APIView):
+    """
+    Resends a password reset code. Always 200 with the same body, whatever the id.
+    """
+    permission_classes = [AllowAny]
+    throttle_classes = [AuthPasswordThrottle]
+
+    def post(self, request):
+        serializer = PasswordResetResendSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        response = resend_password_reset(str(serializer.validated_data["challenge_id"]))
+        return Response(response, status=status.HTTP_200_OK)
 
 
 class PasswordResetConfirmView(APIView):

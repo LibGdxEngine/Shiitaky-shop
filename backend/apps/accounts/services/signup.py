@@ -6,7 +6,7 @@ from apps.accounts.models import User, UserStatus, VerificationPurpose, Verifica
 from apps.accounts.phone import normalize_phone, mask_phone
 from apps.accounts.selectors import is_email_available, is_phone_available
 from apps.accounts.services.verification import create_verification_challenge
-from apps.messaging.tasks import send_verification_message
+from apps.accounts.services.delivery import deliver_challenge
 
 logger = logging.getLogger(__name__)
 
@@ -57,10 +57,7 @@ def signup_user(
             expires_minutes=5,
         )
 
-        # Non-blocking async dispatch via Celery upon transaction commit
-        transaction.on_commit(
-            lambda: send_verification_message.delay(str(challenge.id), plain_code)
-        )
+        deliver_challenge(challenge, plain_code)
 
     logger.info("Created user %s (status=pending). Challenge %s created.", user.id, challenge.id)
 

@@ -15,3 +15,11 @@ class VerificationChallengeResponseSerializer(serializers.Serializer):
     challenge_id = serializers.UUIDField()
     destination = serializers.CharField()
     expires_in = serializers.IntegerField(default=300)
+
+
+class EmailVerifyConfirmSerializer(serializers.Serializer):
+    code = serializers.CharField(max_length=10)
+
+
+class PasswordResetResendSerializer(serializers.Serializer):
+    challenge_id = serializers.UUIDField()

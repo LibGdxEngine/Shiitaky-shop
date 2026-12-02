@@ -19,6 +19,8 @@ export const accountsApi = {
     apiClient.post<Schemas["PasswordForgotResponse"]>("/v1/auth/password/forgot/", body, { auth: false }),
   verifyPasswordReset: (body: Schemas["PasswordResetVerifyRequest"]) =>
     apiClient.post<Schemas["PasswordResetVerified"]>("/v1/auth/password/reset/verify/", body, { auth: false }),
+  resendPasswordReset: (body: Schemas["PasswordResetResendRequest"]) =>
+    apiClient.post<Schemas["VerificationResent"]>("/v1/auth/password/reset/resend/", body, { auth: false }),
   resetPassword: (body: Schemas["PasswordResetConfirmRequest"]) =>
     apiClient.post<unknown>("/v1/auth/password/reset/", body, { auth: false }),
 };

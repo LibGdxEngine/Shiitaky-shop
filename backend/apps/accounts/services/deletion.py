@@ -1,12 +1,11 @@
 import logging
 from typing import Any, Dict
 from django.core.exceptions import ValidationError
-from django.db import transaction
 from django.utils import timezone
 from apps.accounts.models import User, UserStatus, VerificationChannel, VerificationPurpose
 from apps.accounts.phone import mask_phone
 from apps.accounts.services.verification import create_verification_challenge, verify_challenge_code
-from apps.messaging.tasks import send_verification_message
+from apps.accounts.services.delivery import deliver_challenge
 
 logger = logging.getLogger(__name__)
 
@@ -26,9 +25,7 @@ def initiate_account_deletion(user: User, password: str) -> Dict[str, Any]:
         expires_minutes=5,
     )
 
-    transaction.on_commit(
-        lambda: send_verification_message.delay(str(challenge.id), plain_code)
-    )
+    deliver_challenge(challenge, plain_code)
 
     return {
         "verification_required": True,

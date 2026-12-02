@@ -14,7 +14,8 @@ export function telemetryEnvironment(): string {
     || process.env.NODE_ENV || "development";
 }
 
-type ServerEvent = "server.request.error" | "auth.error" | "auth.warning" | "telemetry.started" | "telemetry.failed";
+type ServerEvent = "server.request.error" | "auth.error" | "auth.warning" | "telemetry.started" | "telemetry.failed"
+  | "storefront.build_fallback" | "storefront.revalidated" | "storefront.revalidate_rejected";
 
 export function logServerEvent(level: "INFO" | "WARN" | "ERROR", event: ServerEvent, fields: {
   method?: string;

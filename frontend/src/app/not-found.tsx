@@ -1,18 +1,30 @@
-import { Button } from "@/features/wasel/ui/Button";
-import { Logo } from "@/features/wasel/layout/Logo";
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { storeFontVariables } from "@/features/shiitakee/fonts";
+import "@/features/shiitakee/store.css";
 
+export const metadata: Metadata = { title: "الصفحة مش موجودة · شيتاكي", robots: { index: false } };
+
+/** The 404 for every unmatched URL. It renders in the bare root layout, so it brings the store look itself. */
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-paper px-6 text-center">
-      <Logo />
-      <div>
-        <div className="text-7xl font-bold text-violet">٤٠٤</div>
-        <h1 className="mt-3 text-2xl font-bold">هذه الصفحة غير موجودة</h1>
-        <p className="mt-2 text-base text-muted">تأكد من الرابط، أو رجوع للصفحة الرئيسية.</p>
+    <div className={storeFontVariables}>
+      <div className="sk">
+        <main className="nf">
+          <Link className="logo lnk" href="/" aria-label="شيتاكي — الرئيسية">
+            <Image src="/shiitakee/img/brand/logo.webp" alt="" width={329} height={192} unoptimized loading="eager" />
+          </Link>
+          <div>
+            <div className="nf-code">٤٠٤</div>
+            <h1>الصفحة دي مش موجودة</h1>
+            <p>اتأكد من الرابط، أو ارجع للرئيسية وكمّل تسوّق.</p>
+          </div>
+          <Link className="btn btn--lime" href="/">
+            ارجع للرئيسية
+          </Link>
+        </main>
       </div>
-      <Button href="/" variant="violet">
-        رجوع للرئيسية
-      </Button>
     </div>
   );
 }

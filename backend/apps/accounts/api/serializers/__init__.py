@@ -12,6 +12,8 @@ from .verification import (
     VerificationConfirmSerializer,
     VerificationResendSerializer,
     VerificationChallengeResponseSerializer,
+    EmailVerifyConfirmSerializer,
+    PasswordResetResendSerializer,
 )
 from .profile import (
     UserProfileSerializer,
@@ -20,7 +22,7 @@ from .profile import (
     EmailChangeSerializer,
     AccountDeletionInitiateSerializer,
 )
-from .social import SocialAuthSerializer
+from .social import SocialAuthSerializer, SocialLinkConfirmSerializer, SocialLinkRequestSerializer
 
 __all__ = [
     "SignupSerializer",
@@ -40,4 +42,8 @@ __all__ = [
     "EmailChangeSerializer",
     "AccountDeletionInitiateSerializer",
     "SocialAuthSerializer",
+    "SocialLinkRequestSerializer",
+    "SocialLinkConfirmSerializer",
+    "EmailVerifyConfirmSerializer",
+    "PasswordResetResendSerializer",
 ]

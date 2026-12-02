@@ -1,4 +1,4 @@
-# Mobser Full-Stack Platform (Next.js + Django)
+# Shitake-Shop Full-Stack Platform (Next.js + Django)
 
 A production-ready platform template structured around decoupled reusable platform modules and dedicated product modules. Incorporates a modern Next.js frontend, Django REST Framework backend, Celery task workers, Redis caching, PostgreSQL persistence, and an automated HTTPS reverse proxy via Caddy.
 
@@ -188,6 +188,12 @@ To spin up the production environment:
     Copy-Item .env.prod.example .env.prod
     ```
     Replace every placeholder in `.env.prod` with production values. This file is ignored by Git and must not be committed.
+
+    On a small host (around 2 vCPU / 4 GB), add swap before building so `next build` cannot exhaust memory:
+    ```bash
+    sudo bash scripts/setup-swap.sh 2G
+    ```
+    Observability is off by default in production; see [docs/observability.md](docs/observability.md) to enable it.
 2.  **Run the production stack**:
     ```bash
     make prod-build && make prod-up

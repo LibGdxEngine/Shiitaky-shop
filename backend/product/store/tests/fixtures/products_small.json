@@ -1,0 +1,88 @@
+{
+  "source": "https://www.shiitakee.com",
+  "product_count": 3,
+  "categories": [
+    {"id": 110, "name": "عسل طبيعى", "slug": "عسل-طبيعى", "parent": 0, "url": "https://www.shiitakee.com/product-category/honey/", "description": "", "image": null},
+    {"id": 79, "name": "ماء الأعشاب المركز", "slug": "ماء-الأعشاب-المركز", "parent": 0, "url": "https://www.shiitakee.com/product-category/water/", "description": "", "image": null},
+    {"id": 58, "name": "Skincare", "slug": "skincare", "parent": 0, "url": "https://www.shiitakee.com/product-category/skincare/", "description": "", "image": null},
+    {"id": 57, "name": "Make-up", "slug": "make-up", "parent": 0, "url": "https://www.shiitakee.com/product-category/make-up/", "description": "", "image": null}
+  ],
+  "products": [
+    {
+      "id": 1001,
+      "name": "عسل سدر جبلي بري",
+      "slug": "عسل-سدر-جبلي-بري",
+      "type": "simple",
+      "sku": "HNY-1",
+      "url": "https://www.shiitakee.com/product/honey-sidr/",
+      "price": 80.0,
+      "regular_price": 100.0,
+      "sale_price": 80.0,
+      "on_sale": true,
+      "in_stock": true,
+      "low_stock_remaining": null,
+      "category_ids": [110, 79],
+      "tags": ["sidr"],
+      "brands": ["شيتاكي"],
+      "average_rating": 4.5,
+      "review_count": 3,
+      "short_description": "عسل طبيعي خام.",
+      "description": "# عسل سدر\n## وصف المنتج\nعسل خام <script>alert(1)</script> من الوديان.\n\n![x](https://www.shiitakee.com/wp-content/uploads/x.jpg)",
+      "description_html": "<p>\n# عسل سدر</p>\n<p>## وصف المنتج</p>",
+      "images": [
+        {"position": 1, "image_id": 501, "name": "sidr", "alt": "", "url": "https://www.shiitakee.com/wp-content/uploads/501.jpg", "thumbnail_url": "https://www.shiitakee.com/wp-content/uploads/501-300x300.jpg", "local_path": "images/501.png"}
+      ]
+    },
+    {
+      "id": 1002,
+      "name": "Rose face cream",
+      "slug": "rose-face-cream",
+      "type": "simple",
+      "sku": null,
+      "url": "https://www.shiitakee.com/product/rose-face-cream/",
+      "price": 120.0,
+      "regular_price": 100.0,
+      "sale_price": 120.0,
+      "on_sale": true,
+      "in_stock": false,
+      "low_stock_remaining": 2,
+      "category_ids": [58, 57],
+      "tags": [],
+      "brands": [],
+      "average_rating": 0.0,
+      "review_count": 0,
+      "short_description": "",
+      "description": "Cream. See [our shop](https://www.shiitakee.com/shop/) or [blog](https://blog.shiitakee.com/x).",
+      "description_html": "",
+      "images": [
+        {"position": 1, "image_id": 501, "name": "sidr", "alt": "", "url": "https://www.shiitakee.com/wp-content/uploads/501.jpg", "thumbnail_url": null, "local_path": "images/501.png"},
+        {"position": 2, "image_id": 502, "name": "missing", "alt": "", "url": "https://www.shiitakee.com/wp-content/uploads/502.jpg", "thumbnail_url": null, "local_path": "images/502.jpg"}
+      ]
+    },
+    {
+      "id": 1003,
+      "name": "مقطر اللافندر",
+      "slug": "مقطر-اللافندر",
+      "type": "simple",
+      "sku": null,
+      "url": "https://www.shiitakee.com/product/lavender/",
+      "price": 90.0,
+      "regular_price": 90.0,
+      "sale_price": 50.0,
+      "on_sale": false,
+      "in_stock": true,
+      "low_stock_remaining": null,
+      "category_ids": [79, 58],
+      "tags": [],
+      "brands": [],
+      "average_rating": 0.0,
+      "review_count": 0,
+      "short_description": "ماء لافندر.",
+      "description": "## الاستخدام\n- رش على الوجه",
+      "description_html": "",
+      "images": [
+        {"position": 1, "image_id": 503, "name": "lavender", "alt": "زجاجة لافندر", "url": "https://www.shiitakee.com/wp-content/uploads/503.jpg", "thumbnail_url": null, "local_path": "images/503.jpg"}
+      ]
+    }
+  ]
+}

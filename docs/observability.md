@@ -20,7 +20,10 @@ not grant access. Staff receive Grafana Viewer access; dashboards and data sourc
 are provisioned from the repository.
 
 Production uses `make prod-build` and `make prod-up` with a populated `.env.prod`.
-There are no host bindings for the observability services. Caddy authorizes every
+The telemetry stack is off by default there so the app fits a small host: set
+`OTEL_ENABLED=true` and `COMPOSE_PROFILES=observability` in `.env.prod` to start
+it, and allow roughly 1 GB of extra RAM. While it is off, `/observability/`
+returns a gateway error. There are no host bindings for the observability services. Caddy authorizes every
 Grafana HTTP request and WebSocket handshake against the current Django session.
 Backend failure denies access. Staff removal blocks subsequent requests; an
 already open WebSocket is authorized at its handshake, not continuously.

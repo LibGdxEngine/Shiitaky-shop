@@ -45,4 +45,4 @@ ENTRYPOINT ["sh", "/app/entrypoint.sh"]
 EXPOSE 8000
 
 # Default command for production using Gunicorn
-CMD ["gunicorn", "--config", "gunicorn.conf.py", "--bind", "0.0.0.0:8000", "--workers", "3", "--access-logfile", "-", "core.wsgi:application"]
+CMD ["gunicorn", "--config", "gunicorn.conf.py", "--bind", "0.0.0.0:8000", "--workers", "2", "--access-logfile", "-", "core.wsgi:application"]

@@ -167,3 +167,17 @@ it("supports JSON bodies on DELETE for account confirmation", async () => {
   await client.delete("/me/", { password: "confirmation" });
   expect(mockFetch.mock.calls[0][1]?.body).toBe('{"password":"confirmation"}');
 });
+
+it("caches in the Next data cache only when asked to", async () => {
+  mockFetch.mockImplementation(async () => response({ ok: true }));
+  await client.get("catalog/", { auth: false, next: { revalidate: 300, tags: ["catalog"] } });
+  const init = mockFetch.mock.calls[0][1] as RequestInit & { next?: unknown };
+  expect(init.cache).toBeUndefined();
+  expect(init.next).toEqual({ revalidate: 300, tags: ["catalog"] });
+  expect(new Headers(init.headers).get("Authorization")).toBeNull();
+
+  await client.get("private/");
+  const plain = mockFetch.mock.calls[1][1] as RequestInit & { next?: unknown };
+  expect(plain.cache).toBe("no-store");
+  expect(plain.next).toBeUndefined();
+});

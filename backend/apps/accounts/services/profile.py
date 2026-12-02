@@ -1,13 +1,12 @@
 import logging
 from typing import Any, Dict, Optional
 from django.core.exceptions import ValidationError
-from django.db import transaction
 from django.utils import timezone
 from apps.accounts.models import User, VerificationChannel, VerificationPurpose
 from apps.accounts.phone import normalize_phone, mask_phone
 from apps.accounts.selectors import is_email_available, is_phone_available
 from apps.accounts.services.verification import create_verification_challenge, verify_challenge_code
-from apps.messaging.tasks import send_verification_message
+from apps.accounts.services.delivery import deliver_challenge
 
 logger = logging.getLogger(__name__)
 
@@ -64,9 +63,7 @@ def initiate_phone_change(user: User, new_phone: str) -> Dict[str, Any]:
         expires_minutes=5,
     )
 
-    transaction.on_commit(
-        lambda: send_verification_message.delay(str(challenge.id), plain_code)
-    )
+    deliver_challenge(challenge, plain_code)
 
     return {
         "verification_required": True,

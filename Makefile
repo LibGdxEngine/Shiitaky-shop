@@ -1,4 +1,4 @@
-.PHONY: help up down build restart ps logs logs-backend logs-frontend logs-worker logs-beat shell backend-shell frontend-shell beat-shell makemigrations migrate createsuperuser seed check test-backend test-frontend api-generate api-check clean prod-up prod-down prod-build
+.PHONY: help up down build restart ps logs logs-backend logs-frontend logs-worker logs-beat shell backend-shell frontend-shell beat-shell makemigrations migrate createsuperuser seed check test-backend test-frontend api-generate api-check storefront-refresh clean prod-up prod-down prod-build
 
 .PHONY: init test-init
 PYTHON ?= python3
@@ -48,6 +48,7 @@ help:
 	@echo "  test-frontend     - Run frontend ESLint checks"
 	@echo "  api-generate      - Export OpenAPI and regenerate frontend API types"
 	@echo "  api-check         - Fail if generated API artifacts have drifted"
+	@echo "  storefront-refresh - Revalidate every cached storefront page (run after each deploy)"
 	@echo ""
 	@echo "Production Stack:"
 	@echo "  prod-up           - Start production containers in background (.env.prod by default)"
@@ -138,6 +139,9 @@ api-generate:
 
 api-check:
 	bash scripts/api-contract.sh check
+
+storefront-refresh:
+	bash scripts/storefront-refresh.sh $(COMPOSE_FILE)
 
 # Production Commands
 prod-up:

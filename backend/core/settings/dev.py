@@ -52,3 +52,7 @@ if not os.environ.get('CACHE_URL') and not os.environ.get('REDIS_URL'):
             'LOCATION': 'mobser-dev',
         }
     }
+
+# Run Celery tasks inline for non-Docker local runs (no broker needed). Off by default so the
+# Docker stack keeps using the real worker.
+CELERY_TASK_ALWAYS_EAGER = os.environ.get('CELERY_TASK_ALWAYS_EAGER', 'False').lower() in ('1', 'true', 'yes')

@@ -3,6 +3,10 @@ import { ApiError } from "./client";
 export interface ApiFailure {
   message: string;
   code?: string;
+  /** HTTP status; 0 for a network failure or timeout, undefined for a non-API error. */
+  status?: number;
+  /** Extra data some business codes carry, e.g. `reference` on `idempotency_conflict`. */
+  context?: Record<string, unknown>;
   /** First message for each invalid field, keyed by field name. */
   fields: Record<string, string>;
 }
@@ -14,7 +18,7 @@ export function describeApiError(error: unknown, fallback = "حدث خطأ غي�
     for (const [name, messages] of Object.entries(error.fields)) {
       if (messages[0]) fields[name] = messages[0];
     }
-    return { message: error.message || fallback, code: error.code, fields };
+    return { message: error.message || fallback, code: error.code, status: error.status, context: error.context, fields };
   }
   return { message: error instanceof Error ? error.message : fallback, fields: {} };
 }

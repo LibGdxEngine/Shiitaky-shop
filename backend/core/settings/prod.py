@@ -54,3 +54,11 @@ if SECURE_SSL_REDIRECT:
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
+
+# Storefront secrets: an empty value would disable revalidation auth, the internal throttle
+# exemption check, or make IP hashes reversible, so refuse to start without them.
+from django.core.exceptions import ImproperlyConfigured
+
+for _name in ('IP_HASH_SALT', 'REVALIDATE_SECRET', 'INTERNAL_API_SECRET'):
+    if not globals().get(_name):
+        raise ImproperlyConfigured(f'{_name} must be set in production.')

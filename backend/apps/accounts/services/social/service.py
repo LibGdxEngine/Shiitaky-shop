@@ -1,3 +1,4 @@
+import logging
 from typing import Any, Dict, Tuple
 
 from django.db import IntegrityError, transaction
@@ -7,8 +8,11 @@ from apps.accounts.models import SocialAccount, User, UserStatus
 from apps.accounts.selectors import get_social_account
 
 from ..authentication import issue_tokens_for_user
-from .base import SocialAuthError, SocialIdentity
+from .base import SocialAuthError, SocialIdentity, SocialLinkRequiresPasswordError
+from .link import make_link_ticket
 from .registry import get_verifier
+
+logger = logging.getLogger(__name__)
 
 
 def authenticate_with_social_provider(*, provider: str, token: str) -> Dict[str, Any]:
@@ -46,7 +50,13 @@ def _resolve_user(identity: SocialIdentity) -> Tuple[User, bool]:
     created = False
 
     if user:
+        # Blocked or inactive users get 401 before the link rule is even considered (A4).
         _assert_can_sign_in(user)
+        if user.email_verified_at is None and user.has_usable_password():
+            # Whoever registered this email never proved it, so they may not be its owner:
+            # refuse the auto-link and change nothing. The ticket only allows an email code.
+            logger.info("auth.social_link_refused", extra={"user_id": str(user.id)})
+            raise SocialLinkRequiresPasswordError(make_link_ticket(user, identity))
         _mark_email_verified(user)
     else:
         user = User.objects.create_social_user(

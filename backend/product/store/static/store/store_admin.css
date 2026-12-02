@@ -1,0 +1,9 @@
+/* Mixed Arabic/Latin values (names, SKUs, phones) read in their own direction. */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="url"],
+input[type="tel"],
+textarea {
+  unicode-bidi: plaintext;
+}

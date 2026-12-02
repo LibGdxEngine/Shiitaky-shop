@@ -53,6 +53,31 @@ class CustomUserManager(BaseUserManager):
         user.save(using=self._db)
         return user
 
+    def create_customer_user(self, email, password, **extra_fields):
+        """
+        Creates an ACTIVE storefront shopper: email + usable password, no phone, email unverified.
+
+        The shopper's mobile lives on store.CustomerProfile, never in the unique User.phone column.
+        """
+        if not email:
+            raise ValueError("The Email field must be set.")
+        if not password:
+            raise ValueError("The Password field must be set.")
+
+        extra_fields.setdefault("is_staff", False)
+        extra_fields.setdefault("is_superuser", False)
+        extra_fields.setdefault("status", "active")
+
+        user = self.model(
+            email=self.normalize_email(email).strip().lower(),
+            phone=None,
+            email_verified_at=None,
+            **extra_fields,
+        )
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
     def create_superuser(self, email, phone, password=None, **extra_fields):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)

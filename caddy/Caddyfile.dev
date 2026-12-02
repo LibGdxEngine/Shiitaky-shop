@@ -29,6 +29,9 @@
 }
 
 :80 {
+	# Internal storefront headers are set only by the frontend server, never by clients.
+	request_header -X-Storefront-*
+
 	encode gzip zstd
 
 	# Route includes the prefix itself and every asset, API, and WebSocket path.

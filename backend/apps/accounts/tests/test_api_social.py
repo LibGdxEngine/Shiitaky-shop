@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 from django.test import override_settings
+from django.utils import timezone
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -67,7 +68,9 @@ class GoogleSignInAPITests(APITestCase):
         self.assertEqual(User.objects.count(), 1)
         self.assertEqual(SocialAccount.objects.count(), 1)
 
-    def test_sign_in_links_to_existing_password_account_by_email(self):
+    def test_sign_in_refused_for_unverified_email_password_account(self):
+        # Intentionally changed (Phase 4 (a)): this used to auto-link. An unverified email on a
+        # password account may belong to a squatter, so Google is refused and nothing changes.
         existing = User.objects.create_user(
             email="social@example.com",
             phone="01039811349",
@@ -76,29 +79,72 @@ class GoogleSignInAPITests(APITestCase):
 
         res = self.sign_in()
 
+        self.assertEqual(res.status_code, status.HTTP_409_CONFLICT)
+        self.assertEqual(res.data["error"]["code"], "link_requires_password")
+        self.assertTrue(res.data["error"]["context"]["ticket"])
+        self.assertNotIn("access", res.data)
+        self.assertEqual(SocialAccount.objects.count(), 0)
+        existing.refresh_from_db()
+        self.assertTrue(existing.check_password("StrongPassword123!"))
+        self.assertIsNone(existing.email_verified_at)
+        self.assertEqual(existing.status, UserStatus.PENDING)
+
+    def test_sign_in_links_password_account_with_verified_email(self):
+        existing = User.objects.create_user(
+            email="social@example.com",
+            phone="01039811349",
+            password="StrongPassword123!",
+            email_verified_at=timezone.now(),
+        )
+
+        res = self.sign_in()
+
         self.assertEqual(res.status_code, status.HTTP_200_OK)
         self.assertFalse(res.data["created"])
-        self.assertFalse(res.data["requires_phone"])
-        self.assertEqual(User.objects.count(), 1)
-
-        existing.refresh_from_db()
         self.assertEqual(str(existing.id), res.data["user"]["id"])
-        self.assertEqual(existing.status, UserStatus.ACTIVE)
-        self.assertIsNotNone(existing.email_verified_at)
+        existing.refresh_from_db()
         self.assertTrue(existing.check_password("StrongPassword123!"))
         self.assertEqual(existing.social_accounts.count(), 1)
 
+    def test_sign_in_links_social_only_account_without_usable_password(self):
+        existing = User.objects.create_social_user(email="social@example.com", status=UserStatus.ACTIVE)
+
+        res = self.sign_in()
+
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertEqual(str(existing.id), res.data["user"]["id"])
+        self.assertEqual(existing.social_accounts.count(), 1)
+        existing.refresh_from_db()
+        self.assertIsNotNone(existing.email_verified_at)
+
     def test_email_is_matched_case_insensitively(self):
+        # Intentionally changed (Phase 4 (a2), A3): the user now has a verified email, so the
+        # case-insensitive match still links and still returns 200.
         User.objects.create_user(
             email="social@example.com",
             phone="01039811349",
             password="StrongPassword123!",
+            email_verified_at=timezone.now(),
         )
 
         res = self.sign_in(email="Social@Example.com")
 
         self.assertEqual(res.status_code, status.HTTP_200_OK)
         self.assertEqual(User.objects.count(), 1)
+
+    def test_blocked_user_with_unverified_email_gets_401_not_409(self):
+        User.objects.create_user(
+            email="social@example.com",
+            phone="01039811349",
+            password="StrongPassword123!",
+            status=UserStatus.BLOCKED,
+        )
+
+        res = self.sign_in()
+
+        self.assertEqual(res.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(res.data["error"]["code"], "SOCIAL_AUTH_FAILED")
+        self.assertNotIn("context", res.data["error"])
 
     def test_unverified_google_email_is_rejected(self):
         res = self.sign_in(email_verified=False)

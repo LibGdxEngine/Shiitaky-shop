@@ -16,6 +16,17 @@ class ProviderNotConfiguredError(SocialAuthError):
     """
 
 
+class SocialLinkRequiresPasswordError(Exception):
+    """
+    The email belongs to a password account whose email was never verified, so Google is not
+    linked automatically. ``ticket`` is a signed link ticket that only allows an email code.
+    """
+
+    def __init__(self, ticket: str):
+        self.ticket = ticket
+        super().__init__("link_requires_password")
+
+
 @dataclass(frozen=True)
 class SocialIdentity:
     """

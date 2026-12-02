@@ -1,7 +1,7 @@
 """Explicit contracts for APIViews and shared errors not inferred by DRF."""
 from drf_spectacular.openapi import AutoSchema
 from drf_spectacular.utils import (
-    OpenApiParameter, PolymorphicProxySerializer, extend_schema,
+    OpenApiParameter, OpenApiResponse, PolymorphicProxySerializer, extend_schema,
     extend_schema_view,
 )
 from rest_framework import serializers
@@ -66,7 +66,12 @@ class VerificationResentSerializer(MessageResponseSerializer):
 
 
 class PasswordForgotResponseSerializer(MessageResponseSerializer):
-    challenge_id = serializers.UUIDField(required=False)
+    # Always present: a random, unstored id when no eligible account exists (anti-enumeration).
+    challenge_id = serializers.UUIDField()
+
+
+class EmailVerifyRequestedSerializer(serializers.Serializer):
+    expires_in = serializers.IntegerField()
 
 
 class PasswordResetVerifiedSerializer(MessageResponseSerializer):
@@ -121,10 +126,14 @@ def annotate_views():
         (auth.PasswordResetConfirmView, accounts.PasswordResetConfirmSerializer, MessageResponseSerializer, 200),
         (auth.PasswordChangeView, accounts.PasswordChangeSerializer, MessageResponseSerializer, 200),
         (auth.VerificationResendView, accounts.VerificationResendSerializer, VerificationResentSerializer, 200),
+        (auth.PasswordResetResendView, accounts.PasswordResetResendSerializer, VerificationResentSerializer, 200),
+        (auth.EmailVerifyRequestView, None, EmailVerifyRequestedSerializer, 200),
+        (auth.EmailVerifyConfirmView, accounts.EmailVerifyConfirmSerializer, MessageResponseSerializer, 200),
+        (auth.SocialLinkRequestView, accounts.SocialLinkRequestSerializer, MessageResponseSerializer, 200),
+        (auth.SocialLinkConfirmView, accounts.SocialLinkConfirmSerializer, MessageResponseSerializer, 200),
         (auth.PhoneChangeInitiateView, accounts.PhoneChangeInitiateSerializer, accounts.VerificationChallengeResponseSerializer, 200),
         (auth.PhoneChangeConfirmView, accounts.PhoneChangeConfirmSerializer, MessageResponseSerializer, 200),
         (auth.EmailChangeView, accounts.EmailChangeSerializer, MessageResponseSerializer, 200),
-        (auth.SocialAuthView, accounts.SocialAuthSerializer, SocialAuthResponseSerializer, 200),
         (TokenObtainPairView, accounts.LoginSerializer, TokenPairSerializer, 200),
         (TokenRefreshView, TokenRefreshSerializer, TokenPairSerializer, 200),
         (TokenVerifyView, TokenVerifySerializer, {'type': 'object', 'additionalProperties': False}, 200),
@@ -140,6 +149,16 @@ def annotate_views():
             resource_type_field_name=None,
         ),
     ))(auth.VerificationConfirmView)
+    extend_schema_view(post=extend_schema(
+        request=accounts.SocialAuthSerializer,
+        responses={
+            200: SocialAuthResponseSerializer,
+            409: OpenApiResponse(description=(
+                'link_requires_password: the email belongs to a password account whose email is '
+                'unverified. error.context.ticket allows /social/link/request/ and /confirm/.'
+            )),
+        },
+    ))(auth.SocialAuthView)
     extend_schema_view(get=extend_schema(responses=SocialProvidersSerializer))(auth.SocialProvidersView)
     extend_schema_view(
         get=extend_schema(responses=accounts.UserProfileSerializer),

@@ -6,6 +6,17 @@ from apps.accounts.models import AuthSession, UserStatus
 from apps.accounts.services.authentication import validate_session
 
 
+def _allows_customer_scope(match) -> bool:
+    """
+    Storefront shopper views opt in with ``allow_customer_scope = True``: a shopper has no
+    verified phone, so their token carries the restricted ``phone_onboarding`` scope.
+    """
+    if match is None:
+        return False
+    view_class = getattr(match.func, "cls", None) or getattr(match.func, "view_class", None)
+    return bool(getattr(view_class, "allow_customer_scope", False))
+
+
 class VersionedJWTAuthentication(JWTAuthentication):
     """
     Custom JWT Authentication that verifies token_version claim against user.token_version.
@@ -26,10 +37,15 @@ class VersionedJWTAuthentication(JWTAuthentication):
                 "phone_change_confirm": {"POST", "OPTIONS"},
                 "verification_confirm": {"POST", "OPTIONS"},
                 "verification_resend": {"POST", "OPTIONS"},
+                "email_verify_request": {"POST", "OPTIONS"},
+                "email_verify_confirm": {"POST", "OPTIONS"},
                 "logout": {"POST", "OPTIONS"},
             }
-            if (match is None or match.namespace not in {"auth", "accounts:api"}
-                    or request.method not in allowed.get(match.url_name, set())):
+            in_allowlist = (
+                match is not None and match.namespace in {"auth", "accounts:api"}
+                and request.method in allowed.get(match.url_name, set())
+            )
+            if not in_allowlist and not _allows_customer_scope(match):
                 raise PermissionDenied("Phone verification is required for this action.")
         return user, token
 

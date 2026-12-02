@@ -1,0 +1,279 @@
+{
+  "_about": "Generated once from frontend/src/features/shiitakee/home/data.ts. Category ids are source (WooCommerce) category ids = Category.source_id; product ids are Product.source_id. Icons/hero paths are relative to frontend/public/shiitakee/img.",
+  "hero": [
+    {
+      "product_id": 1069,
+      "order": 0,
+      "image": "hero/1069.webp",
+      "title": "شيلاجيت سائل",
+      "size": "30 مل",
+      "blurb": "مستخلص طبيعي غني بالمعادن، بتركيز عالي وسهل الامتصاص."
+    },
+    {
+      "product_id": 1318,
+      "order": 1,
+      "image": "hero/1318.webp",
+      "title": "عسل سدر جبلي بري",
+      "size": "500 جم",
+      "blurb": "عسل خام من زهور شجرة السدر البري، من قلب الوديان."
+    },
+    {
+      "product_id": 1010,
+      "order": 2,
+      "image": "hero/1010.webp",
+      "title": "اسبيرولينا بودر",
+      "size": "30 جم",
+      "blurb": "مكمل غذائي نباتي غني بالبروتين والفيتامينات."
+    },
+    {
+      "product_id": 17832,
+      "order": 3,
+      "image": "hero/17832.webp",
+      "title": "ماتشا ياباني سادة",
+      "size": "بوكس 20 ظرف",
+      "blurb": "مسحوق شاي أخضر ياباني ناعم، بيتحضّر سخن أو ساقع."
+    },
+    {
+      "product_id": 17668,
+      "order": 4,
+      "image": "hero/17668.webp",
+      "title": "جينسينج كوري",
+      "size": "30 تابلت",
+      "blurb": "مستخلص جذور الجينسينج الكوري، غني بمضادات الأكسدة."
+    }
+  ],
+  "bestsellers": [
+    1819,
+    1825,
+    1010,
+    1037,
+    1069,
+    1075,
+    1076,
+    1083
+  ],
+  "honey": [
+    1318,
+    1330,
+    1689,
+    1326,
+    1328,
+    1324,
+    1323,
+    1320
+  ],
+  "tabs": [
+    {
+      "key": "best",
+      "label": "الأكثر مبيعاً",
+      "category_id": null,
+      "product_ids": [
+        1819,
+        1825,
+        1010,
+        1037,
+        1069,
+        1075,
+        1076,
+        1083
+      ]
+    },
+    {
+      "key": "offers",
+      "label": "العروض",
+      "category_id": null,
+      "product_ids": [
+        17726,
+        1069,
+        1293,
+        17832,
+        1626,
+        1474,
+        1446,
+        1318
+      ]
+    },
+    {
+      "key": "honey",
+      "label": "عسل",
+      "category_id": 110,
+      "product_ids": [
+        1318,
+        1330,
+        1689,
+        1326,
+        1328,
+        1324,
+        1323,
+        1320
+      ]
+    },
+    {
+      "key": "supp",
+      "label": "مكملات",
+      "category_id": 65,
+      "product_ids": [
+        17683,
+        17668,
+        1079,
+        1067,
+        1056,
+        1054,
+        17662,
+        1014
+      ]
+    },
+    {
+      "key": "matcha",
+      "label": "ماتشا",
+      "category_id": 73,
+      "product_ids": [
+        17837,
+        17832,
+        1521,
+        1520,
+        1122,
+        1120,
+        1506,
+        1121
+      ]
+    },
+    {
+      "key": "dist",
+      "label": "مقطرات",
+      "category_id": 79,
+      "product_ids": [
+        1155,
+        1161,
+        1141,
+        1147,
+        1760,
+        1752,
+        1168,
+        1896
+      ]
+    },
+    {
+      "key": "oils",
+      "label": "زيوت",
+      "category_id": 95,
+      "product_ids": [
+        1264,
+        1289,
+        1293,
+        1304,
+        1291,
+        1315,
+        1273,
+        1279
+      ]
+    },
+    {
+      "key": "nuts",
+      "label": "مكسرات",
+      "category_id": 176,
+      "product_ids": [
+        1665,
+        1685,
+        1675,
+        1655,
+        1645,
+        1873,
+        1663,
+        1683
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "category_id": 79,
+      "order": 0,
+      "icon_product_id": 1155,
+      "icon": "c/1155.webp"
+    },
+    {
+      "category_id": 124,
+      "order": 1,
+      "icon_product_id": 1578,
+      "icon": "c/1578.webp"
+    },
+    {
+      "category_id": 65,
+      "order": 2,
+      "icon_product_id": 1010,
+      "icon": "c/1010.webp"
+    },
+    {
+      "category_id": 177,
+      "order": 3,
+      "icon_product_id": 1698,
+      "icon": "c/1698.webp"
+    },
+    {
+      "category_id": 95,
+      "order": 4,
+      "icon_product_id": 1819,
+      "icon": "c/1819.webp"
+    },
+    {
+      "category_id": 121,
+      "order": 5,
+      "icon_product_id": 1612,
+      "icon": "c/1612.webp"
+    },
+    {
+      "category_id": 110,
+      "order": 6,
+      "icon_product_id": 1318,
+      "icon": "c/1318.webp"
+    },
+    {
+      "category_id": 176,
+      "order": 7,
+      "icon_product_id": 1665,
+      "icon": "c/1665.webp"
+    },
+    {
+      "category_id": 67,
+      "order": 8,
+      "icon_product_id": 17726,
+      "icon": "c/17726.webp"
+    },
+    {
+      "category_id": 73,
+      "order": 9,
+      "icon_product_id": 17832,
+      "icon": "c/17832.webp"
+    },
+    {
+      "category_id": 142,
+      "order": 10,
+      "icon_product_id": 1431,
+      "icon": "c/1431.webp"
+    },
+    {
+      "category_id": 63,
+      "order": 11,
+      "icon_product_id": 17796,
+      "icon": "c/17796.webp"
+    },
+    {
+      "category_id": 86,
+      "order": 12,
+      "icon_product_id": 1228,
+      "icon": "c/1228.webp"
+    },
+    {
+      "category_id": 60,
+      "order": 13,
+      "icon_product_id": 997,
+      "icon": "c/997.webp"
+    },
+    {
+      "category_id": 118,
+      "order": 14,
+      "icon_product_id": 1333,
+      "icon": "c/1333.webp"
+    }
+  ]
+}
