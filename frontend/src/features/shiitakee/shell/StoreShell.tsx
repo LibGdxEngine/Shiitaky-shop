@@ -5,12 +5,13 @@ import { CartAnnouncer, CartButton } from "../cart/CartButton";
 import { TabLink } from "../home/TabLink";
 import { SearchBox } from "../search/SearchBox";
 import { WishlistButton } from "../wishlist/WishlistButton";
+import { DEFAULT_ANNOUNCEMENTS } from "./announcements";
 import { NavShell } from "./NavShell";
 import { ScrollReveal } from "./ScrollReveal";
 
-function SiteNav() {
+function SiteNav({ announcements }: { announcements: string[] }) {
   return (
-    <NavShell>
+    <NavShell announcements={announcements}>
       <Link className="logo lnk" href="/#top" aria-label="شيتاكي — الرئيسية">
         {/* The link's aria-label names it; the wordmark itself is decorative. */}
         <Image src="/shiitakee/img/brand/logo.webp" alt="" width={329} height={192} unoptimized loading="eager" />
@@ -127,13 +128,21 @@ function SiteFooter({ whatsapp }: { whatsapp: string }) {
 }
 
 /** The storefront frame: top bar, sticky navbar, footer and the cart live region. */
-export function StoreShell({ whatsapp, children }: { whatsapp: string; children: React.ReactNode }) {
+export function StoreShell({
+  whatsapp,
+  announcements = DEFAULT_ANNOUNCEMENTS,
+  children,
+}: {
+  whatsapp: string;
+  announcements?: string[];
+  children: React.ReactNode;
+}) {
   return (
     <ScrollReveal className="sk">
       <a className="skip" href="#main">
         تخطَّ إلى المحتوى
       </a>
-      <SiteNav />
+      <SiteNav announcements={announcements} />
       <main id="main">{children}</main>
       <SiteFooter whatsapp={whatsapp} />
       <CartAnnouncer />

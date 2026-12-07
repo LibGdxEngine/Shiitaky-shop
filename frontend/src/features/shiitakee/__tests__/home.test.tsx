@@ -60,7 +60,7 @@ it("leads with products: a product showcase and the catalogue stats, not a consu
   render(<Page />);
   const first = splitName(home.hero[0].name);
   expect(first).toEqual({ title: "الشيلاجيت سائل", size: "30 مل" });
-  expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("عسل وأعشاب ومكملات");
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("مكملات صحية طبيعية");
   expect(within(showcase()).getByRole("heading", { level: 2 }).textContent).toContain(first.title);
   expect(screen.getByRole("button", { name: `أضف ${first.title} للسلة` })).toBeDefined();
   expect(screen.getByText("منتج طبيعي").previousElementSibling?.textContent).toBe(String(stats.products));
@@ -188,14 +188,14 @@ it("updates the WhatsApp link at once and lets the visible preview follow after 
   vi.useFakeTimers();
   render(<Page />);
   const preview = () => document.querySelector(".wa-text")!;
-  expect(preview().textContent).toBe("عايز استشارة عن: تخسيس");
+  expect(preview().textContent).toBe("عايز استشارة عن: القولون والهضم");
 
   fireEvent.click(screen.getByRole("button", { name: "مناعة" }));
   expect(screen.getByRole("button", { name: "مناعة" }).getAttribute("aria-pressed")).toBe("true");
   const href = screen.getByRole("link", { name: "ابدأ استشارتك على واتساب" }).getAttribute("href")!;
   expect(href.startsWith(`https://wa.me/${home.settings.whatsapp_number}?text=`)).toBe(true);
   expect(decodeURIComponent(href)).toContain("عايز استشارة عن: مناعة");
-  expect(preview().textContent).toBe("عايز استشارة عن: تخسيس");
+  expect(preview().textContent).toBe("عايز استشارة عن: القولون والهضم");
   expect(preview().className).toContain("is-swapping");
 
   act(() => {

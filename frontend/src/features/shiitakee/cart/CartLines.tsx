@@ -1,6 +1,8 @@
 "use client";
 
 import { cart, MAX_QTY, type CartLine } from "./cart-store";
+import { FreeShippingBar } from "./FreeShippingBar";
+import { useShippingCity } from "./shipping-city";
 import type { LineState, Quote } from "./useCartQuote";
 import { fmt, price, productHref } from "../format";
 import { MinusIcon, PlusIcon, TrashIcon } from "../ui/icons";
@@ -46,6 +48,8 @@ export function CartLines({
   lineState: (productId: string) => LineState;
   editable?: boolean;
 }) {
+  const hasCity = Boolean(useShippingCity());
+  const shipping = quote ? price(quote.shipping_fee) : 0;
   return (
     <div className="lines">
       <ul className="line-list">
@@ -91,6 +95,7 @@ export function CartLines({
           );
         })}
       </ul>
+      <FreeShippingBar quote={quote} />
       <dl className="totals" aria-busy={status === "loading"}>
         <div>
           <dt>المجموع</dt>
@@ -99,9 +104,18 @@ export function CartLines({
         <div>
           <dt>الشحن</dt>
           <dd className="num">
-            {quote ? (price(quote.shipping_fee) ? `${fmt(price(quote.shipping_fee))} ج.م` : "بيتحدد عند التأكيد") : "…"}
+            {!quote
+              ? "…"
+              : quote.shipping_waived
+                ? "مجاني"
+                : shipping
+                  ? `${fmt(shipping)} ج.م`
+                  : "بيتحدد عند التأكيد"}
           </dd>
         </div>
+        {quote && !hasCity && !quote.shipping_waived ? (
+          <p className="totals-note">الشحن بيختلف حسب المدينة؛ اختار مدينتك عشان يتحسب بالظبط.</p>
+        ) : null}
         <div className="totals-grand">
           <dt>الإجمالي</dt>
           <dd className="num">{quote ? `${fmt(price(quote.total))} ج.م` : "…"}</dd>

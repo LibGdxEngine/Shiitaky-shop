@@ -53,6 +53,7 @@ class Order(BaseModel):
     # Money (EGP)
     subtotal = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal('0'))
     shipping_fee = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0'))
+    shipping_waived = models.BooleanField(default=False, help_text='The free-shipping threshold removed the fee.')
     total = models.DecimalField(max_digits=12, decimal_places=2, default=Decimal('0'))
 
     # Records

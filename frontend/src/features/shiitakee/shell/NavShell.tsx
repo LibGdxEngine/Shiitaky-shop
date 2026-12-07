@@ -2,12 +2,35 @@
 
 import { useEffect, useRef, useState } from "react";
 
+/** Seconds each message gets on screen; the loop slows down as messages are added. */
+const SECONDS_PER_MESSAGE = 9;
+const MIN_LOOP_SECONDS = 18;
+
+/**
+ * The moving announcements. The list is rendered twice so the loop is seamless; the copy is
+ * hidden from assistive tech, and with reduced motion the bar is a static centred line.
+ */
+function Ticker({ messages }: { messages: string[] }) {
+  const duration = Math.max(MIN_LOOP_SECONDS, messages.length * SECONDS_PER_MESSAGE);
+  return (
+    <div className="ticker-track" style={{ animationDuration: `${duration}s` }}>
+      {[false, true].map((copy) => (
+        <ul key={String(copy)} className="ticker-group" aria-hidden={copy || undefined}>
+          {messages.map((message, index) => (
+            <li key={index}>{message}</li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
 /**
  * Top bar and sticky navbar; the navbar gains a shadow once the top bar scrolls away. Below
  * 1100px the section links fold behind a ☰ button (right, beside the logo); following a link,
  * Escape, or widening the window closes it.
  */
-export function NavShell({ children }: { children: React.ReactNode }) {
+export function NavShell({ announcements, children }: { announcements: string[]; children: React.ReactNode }) {
   const [stuck, setStuck] = useState(false);
   const [menu, setMenu] = useState(false);
   /* Opened from the keyboard (click with detail 0): the links appear at once, no stagger. */
@@ -43,7 +66,7 @@ export function NavShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <div id="top" className="topbar" ref={topbar}>
-        الدفع عند الاستلام · توصيل لكل محافظات مصر لحد باب البيت
+        <Ticker messages={announcements} />
       </div>
       <nav
         className={`nav${stuck ? " is-stuck" : ""}${menu ? " is-menu-open" : ""}${instant ? " is-instant" : ""}`}

@@ -28,6 +28,10 @@ class City(BaseModel):
     name_en = models.CharField(max_length=100, blank=True)
     is_active = models.BooleanField(default=True)
     sort_order = models.PositiveIntegerField(default=0)
+    shipping_fee = models.DecimalField(
+        max_digits=10, decimal_places=2, null=True, blank=True,
+        help_text='Delivery fee for this city. Leave empty to use the default fee in Store settings.',
+    )
 
     class Meta:
         ordering = ['sort_order', 'name_ar']

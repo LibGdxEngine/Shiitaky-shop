@@ -21,13 +21,13 @@ function Hero({ home, stats }: { home: Home; stats: CatalogStats }) {
           <p className="eyebrow rise">علامة مصرية من 2018 · من الطبيعة لبيتك</p>
           {/* The headline is an LCP candidate: it paints at once, only the supporting lines rise. */}
           <h1>
-            عسل وأعشاب ومكملات،
+            مكملات صحية طبيعية،
             <br />
-            <em>مختارة بعناية.</em>
+            <em>لكل احتياج.</em>
           </h1>
           <p className="hero-lead rise" style={delay(40)}>
-            عسل جبلي، ماتشا يابانية، زيوت خام، مقطرات عشبية وبهارات جلوتين فري. بتوصلك لحد باب البيت، وتدفع عند
-            الاستلام.
+            تركيبات ومكملات طبيعية مجهّزة لاحتياجك: الهضم والقولون، تنظيم السكر، الضغط، المناعة والطاقة. ومعاها
+            عسل وأعشاب وزيوت خام. بتوصلك لحد باب البيت، وتدفع عند الاستلام.
           </p>
           <div className="hero-cta rise" style={delay(80)}>
             <TabLink className="btn btn--lime" tab="best">
@@ -137,7 +137,7 @@ function Categories({ categories }: { categories: StoreCategory[] }) {
     <section id="categories" className="sec wrap">
       <div className="sec-head reveal">
         <h2>تسوّق حسب القسم</h2>
-        <p>{fmt(categories.length)} قسم، من المكملات لحد البهارات الجلوتين فري.</p>
+        <p>{fmt(categories.length)} قسم، أولها المكملات الصحية ومشروبات المناعة، وبعدها العسل والأعشاب والزيوت.</p>
       </div>
       <div className="cats" data-stagger="">
         {categories.map((c) => (
@@ -226,7 +226,6 @@ function Consult({ whatsapp }: { whatsapp: string }) {
             استشارات تغذية وصحة على واتساب وماسنجر، وكمان في الفرع. وتقدر تسألنا عن أي منتج قبل ما تطلب.
           </p>
           <GoalPicker whatsapp={whatsapp} />
-          <p className="todo">[الاستشارة مجانية ولا بمقابل؟ · مواعيد الرد]</p>
         </div>
         <ol className="steps reveal">
           <li>
@@ -383,9 +382,9 @@ export function HomeView({ home, stats }: { home: Home; stats: CatalogStats }) {
       <Hero home={home} stats={stats} />
       <TrustStrip />
       <Categories categories={home.categories} />
+      <Consult whatsapp={whatsapp} />
       <Shop home={home} />
       <HoneyOffer home={home} />
-      <Consult whatsapp={whatsapp} />
       <Story />
       <Branch whatsapp={whatsapp} />
       <BlogTeaser posts={home.posts} />

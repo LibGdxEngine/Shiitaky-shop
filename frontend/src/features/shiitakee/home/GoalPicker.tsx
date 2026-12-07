@@ -2,7 +2,7 @@
 
 import { useSwap } from "./motion";
 
-const GOALS = ["تخسيس", "زيادة وزن", "مناعة", "طاقة", "بدائل صحية", "تغذية علاجية"];
+const GOALS = ["القولون والهضم", "تنظيم السكر", "الضغط", "مناعة", "طاقة", "تخسيس", "زيادة وزن", "بدائل صحية", "تغذية علاجية"];
 const message = (goal: string) => `عايز استشارة عن: ${goal}`;
 
 /** Pick a goal; the WhatsApp link updates at once and the visible preview crossfades after it. */

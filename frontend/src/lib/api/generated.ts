@@ -1464,6 +1464,8 @@ export interface components {
             subtotal?: string;
             /** Format: decimal */
             shipping_fee?: string;
+            /** @description The free-shipping threshold removed the fee. */
+            shipping_waived?: boolean;
             /** Format: decimal */
             total?: string;
         };
@@ -1719,6 +1721,7 @@ export interface components {
             subtotal: string;
             /** Format: decimal */
             shipping_fee: string;
+            shipping_waived: boolean;
             /** Format: decimal */
             total: string;
             whatsapp_url: string;
@@ -2011,11 +2014,21 @@ export interface components {
         PublicSettings: {
             /** @description International digits only, no + (used in wa.me links). */
             whatsapp_number?: string;
-            /** Format: decimal */
+            /**
+             * Format: decimal
+             * @description Default delivery fee, used for any city that has no fee of its own.
+             */
             shipping_fee?: string;
             shipping_note?: string;
             /** Format: int64 */
             order_max_items?: number;
+            /**
+             * Format: decimal
+             * @description Orders whose products total at least this amount ship free. Leave empty to turn off.
+             */
+            free_shipping_threshold?: string | null;
+            /** @description Messages for the moving bar at the top of the site, one per line. */
+            announcement_text?: string;
         };
         PurposeVerification: {
             message: string;
@@ -2040,6 +2053,11 @@ export interface components {
         };
         QuoteRequestRequest: {
             items: components["schemas"]["CartItemInputRequest"][];
+            /**
+             * Format: uuid
+             * @description City id for the delivery fee; omitted or unknown uses the default fee.
+             */
+            city?: string | null;
         };
         QuoteResponse: {
             items: components["schemas"]["QuoteLine"][];
@@ -2047,8 +2065,17 @@ export interface components {
             subtotal: string;
             /** Format: decimal */
             shipping_fee: string;
+            /** @description True when the free-shipping threshold removed a fee. */
+            shipping_waived: boolean;
             /** Format: decimal */
             total: string;
+            /** Format: decimal */
+            free_shipping_threshold: string | null;
+            /**
+             * Format: decimal
+             * @description How much more to add for free shipping; 0 once reached, null when the offer is off.
+             */
+            free_shipping_remaining: string | null;
         };
         RatingSummary: {
             /** Format: decimal */

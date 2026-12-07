@@ -503,7 +503,9 @@ class CartQuoteView(APIView):
     def post(self, request):
         serializer = QuoteRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        return Response(QuoteResponseSerializer(checkout.quote(serializer.validated_data['items'])).data)
+        return Response(QuoteResponseSerializer(checkout.quote(
+            serializer.validated_data['items'], serializer.validated_data['city'],
+        )).data)
 
 
 class OrderCreateView(APIView):

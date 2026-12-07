@@ -41,8 +41,21 @@ def _thumb(product):
     return media_url(renditions.get('320') or images[0].image.name)
 
 
-def quote(items):
+def shipping_for(subtotal, city, store):
+    """
+    The one place shipping is priced, so a quote and the saved order always agree.
+    Returns ``(fee, waived)``: the city's fee or the store default, zero at the free-shipping threshold.
+    """
+    fee = store.shipping_fee if city is None or city.shipping_fee is None else city.shipping_fee
+    threshold = store.free_shipping_threshold
+    if threshold is not None and subtotal > 0 and subtotal >= threshold:
+        return Decimal('0'), fee > 0
+    return fee, False
+
+
+def quote(items, city_id=None):
     store = StoreSettings.get_solo()
+    city = City.objects.filter(pk=city_id, is_active=True).first() if city_id else None
     ids = [item['product_id'] for item in items]
     products = Product.objects.prefetch_related('images').in_bulk(ids)
     lines, subtotal = [], Decimal('0')
@@ -65,9 +78,13 @@ def quote(items):
             'on_sale': product.on_sale, 'in_stock': product.in_stock, 'line_total': line_total,
             'thumb': _thumb(product),
         })
+    fee, waived = shipping_for(subtotal, city, store)
+    threshold = store.free_shipping_threshold
     return {
-        'items': lines, 'subtotal': subtotal, 'shipping_fee': store.shipping_fee,
-        'total': subtotal + store.shipping_fee,
+        'items': lines, 'subtotal': subtotal, 'shipping_fee': fee, 'shipping_waived': waived,
+        'total': subtotal + fee,
+        'free_shipping_threshold': threshold,
+        'free_shipping_remaining': None if threshold is None else max(threshold - subtotal, Decimal('0')),
     }
 
 
@@ -176,13 +193,14 @@ def place_order(data, *, phone, country, city, lines, user, digest, ip_hash):
             regular_price_snapshot=product.regular_price, quantity=line['quantity'], line_total=line_total,
         ))
 
+    fee, waived = shipping_for(subtotal, city, store)
     with transaction.atomic():
         order = Order(
             idempotency_key=data['idempotency_key'], request_hash=digest, user=user,
             customer_name=data['customer_name'].strip(), phone=phone, email=user.email if user else '',
             country=country, country_name=country.name_ar, city=city, city_name=city.name_ar,
             address=data['address'].strip(), notes=(data.get('notes') or '').strip(),
-            subtotal=subtotal, shipping_fee=store.shipping_fee, total=subtotal + store.shipping_fee,
+            subtotal=subtotal, shipping_fee=fee, shipping_waived=waived, total=subtotal + fee,
             ip_hash=ip_hash,
         )
         order.save()
@@ -218,6 +236,7 @@ def order_payload(order):
         ],
         'subtotal': order.subtotal,
         'shipping_fee': order.shipping_fee,
+        'shipping_waived': order.shipping_waived,
         'total': order.total,
         'whatsapp_url': whatsapp.whatsapp_url(store.whatsapp_number, order.whatsapp_message),
     }

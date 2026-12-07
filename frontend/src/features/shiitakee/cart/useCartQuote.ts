@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { components } from "@/lib/api/generated";
 import { cart, type CartLine } from "./cart-store";
+import { useShippingCity } from "./shipping-city";
 
 export type Quote = components["schemas"]["QuoteResponse"];
 export type LineState = "ok" | "unavailable" | "price-changed";
@@ -13,6 +14,7 @@ const DEBOUNCE_MS = 250;
  * Re-quotes the cart from Django whenever its products or quantities change (and on mount).
  * Totals always come from the last quote; lines whose price moved since they were added are
  * flagged "price-changed" and their snapshot is refreshed, unavailable ones are flagged.
+ * The shopper's chosen delivery city is sent too, so shipping is that city's fee.
  */
 export function useCartQuote(lines: CartLine[]) {
   const [result, setResult] = useState<{ key: string; quote: Quote | null; failed: boolean }>({
@@ -22,7 +24,9 @@ export function useCartQuote(lines: CartLine[]) {
   });
   const [changed, setChanged] = useState<Set<string>>(() => new Set());
   const [attempt, setAttempt] = useState(0);
-  const key = lines.map((line) => `${line.product_id}:${line.qty}`).join(",");
+  const city = useShippingCity()?.city ?? "";
+  const cartKey = lines.map((line) => `${line.product_id}:${line.qty}`).join(",");
+  const key = cartKey ? `${cartKey}@${city}` : "";
 
   /* The last quote stays visible while a newer one loads; status is derived from the key it answers. */
   const quote = key ? result.quote : null;
@@ -41,7 +45,7 @@ export function useCartQuote(lines: CartLine[]) {
       const current = cart.lines();
       const items = current.map((line) => ({ product_id: line.product_id, quantity: line.qty }));
       import("@/lib/api/store")
-        .then(({ storeApi }) => storeApi.quote({ items }))
+        .then(({ storeApi }) => storeApi.quote(city ? { items, city } : { items }))
         .then((data) => {
           if (!live) return;
           const moved = new Set<string>();
@@ -63,7 +67,7 @@ export function useCartQuote(lines: CartLine[]) {
       live = false;
       window.clearTimeout(timer);
     };
-  }, [key, attempt]);
+  }, [key, city, attempt]);
 
   const lineState = useCallback(
     (productId: string): LineState => {

@@ -34,7 +34,41 @@ export function SuccessView({ reference, whatsapp }: { reference: string; whatsa
       <p>
         رقم الطلب: <b className="num ref" dir="ltr">{reference}</b>
       </p>
-      {order ? (
+      {order?.items?.length ? (
+        <div className="receipt" aria-label="إيصال الطلب">
+          <ul className="receipt-lines">
+            {order.items.map((item, index) => (
+              <li key={index}>
+                <span>
+                  {item.name} <span className="num">× {item.quantity}</span>
+                </span>
+                <b className="num">{fmt(price(item.line_total))} ج.م</b>
+              </li>
+            ))}
+          </ul>
+          <dl className="totals">
+            <div>
+              <dt>المجموع</dt>
+              <dd className="num">{fmt(price(order.subtotal ?? order.total))} ج.م</dd>
+            </div>
+            <div>
+              <dt>الشحن</dt>
+              <dd className="num">
+                {order.shipping_waived
+                  ? "مجاني"
+                  : price(order.shipping_fee ?? "0")
+                    ? `${fmt(price(order.shipping_fee ?? "0"))} ج.م`
+                    : "بيتحدد عند التأكيد"}
+              </dd>
+            </div>
+            <div className="totals-grand">
+              <dt>الإجمالي</dt>
+              <dd className="num">{fmt(price(order.total))} ج.م</dd>
+            </div>
+          </dl>
+          <p className="note">الدفع عند الاستلام</p>
+        </div>
+      ) : order ? (
         <p className="note">
           {fmt(order.count)} منتج · الإجمالي <b className="num">{fmt(price(order.total))}</b> ج.م · الدفع عند الاستلام
         </p>

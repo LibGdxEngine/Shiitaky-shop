@@ -7,6 +7,7 @@ import { describeApiError } from "@/lib/api/errors";
 import { storeAccountApi, storeApi } from "@/lib/api/store";
 import { CartLines } from "../cart/CartLines";
 import { cart, useCartLines } from "../cart/cart-store";
+import { shippingCity, useShippingCity } from "../cart/shipping-city";
 import { useCartQuote } from "../cart/useCartQuote";
 import { arabicFieldErrors, Field, GeoFields, localMobile, mobileError, type Country, type GeoValue } from "../forms/fields";
 import { clearCheckoutKey, checkoutKey, newCheckoutKey, saveLastOrder } from "./order-session";
@@ -24,11 +25,25 @@ export function CheckoutForm({ countries }: { countries: Country[] }) {
   const { quote, status, lineState, hasUnavailable } = useCartQuote(lines);
   const key = useRef("");
   const [name, setName] = useState("");
-  const [geo, setGeo] = useState<GeoValue>({
+  const [rawGeo, setRawGeo] = useState<GeoValue>({
     country: countries.some((c) => c.iso2 === "EG") ? "EG" : countries[0]?.iso2 ?? "",
     city: "",
     mobile: "",
   });
+  /* The city chosen in the cart estimator carries over until the shopper touches these fields, and
+     the city picked here prices the summary's shipping. */
+  const savedCity = useShippingCity();
+  const [geoTouched, setGeoTouched] = useState(false);
+  const savedCountry = countries.find((c) => c.iso2 === savedCity?.country);
+  const carried = !geoTouched && !rawGeo.city && savedCity && savedCountry?.cities.some((c) => c.id === savedCity.city);
+  const geo: GeoValue = carried ? { ...rawGeo, country: savedCountry!.iso2, city: savedCity.city } : rawGeo;
+  const setGeo = (next: GeoValue) => {
+    setGeoTouched(true);
+    setRawGeo(next);
+  };
+  useEffect(() => {
+    if (geo.city) shippingCity.set({ country: geo.country, city: geo.city });
+  }, [geo.country, geo.city]);
   const [address, setAddress] = useState("");
   const [notes, setNotes] = useState("");
   const [website, setWebsite] = useState("");
@@ -52,7 +67,7 @@ export function CheckoutForm({ countries }: { countries: Country[] }) {
         const country = countries.find((c) => c.iso2 === profile.country);
         setName((v) => v || `${profile.first_name} ${profile.last_name}`.trim());
         setAddress((v) => v || profile.address);
-        setGeo((v) => ({
+        setRawGeo((v) => ({
           country: v.mobile || v.city ? v.country : country?.iso2 ?? v.country,
           city: v.city || (country && profile.city ? profile.city : ""),
           mobile: v.mobile || localMobile(profile.mobile, country),
@@ -124,6 +139,10 @@ export function CheckoutForm({ countries }: { countries: Country[] }) {
         whatsapp_url: order.whatsapp_url,
         total: order.total,
         count: order.items.reduce((sum, item) => sum + item.quantity, 0),
+        subtotal: order.subtotal,
+        shipping_fee: order.shipping_fee,
+        shipping_waived: order.shipping_waived,
+        items: order.items.map((item) => ({ name: item.name, quantity: item.quantity, line_total: item.line_total })),
         opened: false,
       });
       clearCheckoutKey();

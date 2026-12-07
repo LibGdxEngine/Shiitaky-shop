@@ -89,6 +89,24 @@ class OrderCreateTests(OrderTestBase):
         self.assertEqual((data['shipping_fee'], data['total']), ('50.00', '400.00'))
         self.assertIn('الإجمالي: 400 ج.م  (شامل الشحن: 50 ج.م)', decoded_message(data['whatsapp_url'])[1])
 
+    def test_city_fee_overrides_the_default(self):
+        StoreSettings.objects.filter(pk=1).update(shipping_fee=Decimal('50.00'))
+        City.objects.filter(pk=giza().pk).update(shipping_fee=Decimal('80.00'))
+        data = self.post(order_body([(self.honey, 1)])).json()
+        self.assertEqual((data['shipping_fee'], data['shipping_waived'], data['total']), ('80.00', False, '430.00'))
+
+    def test_free_shipping_at_the_threshold(self):
+        StoreSettings.objects.filter(pk=1).update(shipping_fee=Decimal('50.00'))
+        data = self.post(order_body([(self.matcha, 1)])).json()  # subtotal is exactly 1500
+        self.assertEqual((data['shipping_fee'], data['shipping_waived'], data['total']), ('0.00', True, '1500.00'))
+        self.assertIn('الإجمالي: 1500 ج.م  (الشحن مجاني)', decoded_message(data['whatsapp_url'])[1])
+        self.assertTrue(Order.objects.get(reference=data['reference']).shipping_waived)
+
+    def test_threshold_can_be_turned_off(self):
+        StoreSettings.objects.filter(pk=1).update(shipping_fee=Decimal('50.00'), free_shipping_threshold=None)
+        data = self.post(order_body([(self.matcha, 1)])).json()
+        self.assertEqual((data['shipping_fee'], data['shipping_waived'], data['total']), ('50.00', False, '1550.00'))
+
     def test_city_of_another_country_is_rejected(self):
         riyadh = City.objects.get(country__iso2='SA', name_en='Riyadh')
         response = self.post(order_body([(self.honey, 1)], city=str(riyadh.pk)))
@@ -378,3 +396,36 @@ class CartQuoteTests(OrderTestBase):
         for _ in range(60):
             self.assertEqual(self.quote([]).status_code, 200)
         self.assertEqual(self.quote([]).status_code, 429)
+
+    def test_quote_prices_shipping_by_city_and_matches_the_order(self):
+        StoreSettings.objects.filter(pk=1).update(shipping_fee=Decimal('50.00'))
+        City.objects.filter(pk=giza().pk).update(shipping_fee=Decimal('80.00'))
+        items = [{'product_id': str(self.honey.pk), 'quantity': 1}]
+        default = self.quote(items).json()
+        self.assertEqual((default['shipping_fee'], default['total']), ('50.00', '400.00'))
+        self.assertEqual(
+            (default['free_shipping_threshold'], default['free_shipping_remaining']), ('1500.00', '1150.00'),
+        )
+        quoted = self.client.post(
+            QUOTE, {'items': items, 'city': str(giza().pk)}, content_type='application/json',
+        ).json()
+        ordered = self.post(order_body([(self.honey, 1)])).json()
+        self.assertEqual((quoted['shipping_fee'], quoted['total']), ('80.00', '430.00'))
+        self.assertEqual((ordered['shipping_fee'], ordered['total']), (quoted['shipping_fee'], quoted['total']))
+
+    def test_quote_waives_shipping_above_the_threshold(self):
+        StoreSettings.objects.filter(pk=1).update(shipping_fee=Decimal('50.00'))
+        below = self.quote([{'product_id': str(self.honey.pk), 'quantity': 4}]).json()  # 1400
+        above = self.quote([{'product_id': str(self.honey.pk), 'quantity': 5}]).json()  # 1750
+        self.assertEqual((below['shipping_fee'], below['shipping_waived'], below['free_shipping_remaining']),
+                         ('50.00', False, '100.00'))
+        self.assertEqual((above['shipping_fee'], above['shipping_waived'], above['free_shipping_remaining']),
+                         ('0.00', True, '0.00'))
+
+    def test_quote_with_unknown_city_uses_the_default_fee(self):
+        StoreSettings.objects.filter(pk=1).update(shipping_fee=Decimal('50.00'), free_shipping_threshold=None)
+        data = self.client.post(
+            QUOTE, {'items': [{'product_id': str(self.honey.pk), 'quantity': 1}], 'city': str(uuid.uuid4())},
+            content_type='application/json',
+        ).json()
+        self.assertEqual((data['shipping_fee'], data['free_shipping_remaining']), ('50.00', None))

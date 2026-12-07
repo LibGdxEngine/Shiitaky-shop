@@ -106,7 +106,7 @@ class AccountOrderDetailSerializer(serializers.ModelSerializer):
         model = Order
         fields = [
             'reference', 'status', 'created_at', 'customer_name', 'phone', 'email', 'country_name', 'city_name',
-            'address', 'notes', 'items', 'subtotal', 'shipping_fee', 'total',
+            'address', 'notes', 'items', 'subtotal', 'shipping_fee', 'shipping_waived', 'total',
         ]
 
 

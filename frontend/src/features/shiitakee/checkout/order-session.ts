@@ -15,6 +15,11 @@ export interface LastOrder {
   total: string;
   count: number;
   opened: boolean;
+  /** Receipt details; absent on orders saved before the receipt existed. */
+  subtotal?: string;
+  shipping_fee?: string;
+  shipping_waived?: boolean;
+  items?: { name: string; quantity: number; line_total: string }[];
 }
 
 function read(name: string): string | null {

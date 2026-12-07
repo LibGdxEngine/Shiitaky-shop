@@ -244,7 +244,7 @@ class OrderAdmin(admin.ModelAdmin):
     inlines = (OrderItemInline,)
     readonly_fields = (
         'reference', 'whatsapp_link', 'phone_link', 'user', 'source', 'country_name', 'city_name',
-        'subtotal', 'shipping_fee', 'total', 'whatsapp_message', 'idempotency_key', 'request_hash',
+        'subtotal', 'shipping_fee', 'shipping_waived', 'total', 'whatsapp_message', 'idempotency_key', 'request_hash',
         'ip_hash', 'created_at',
     )
     fieldsets = (
@@ -253,7 +253,7 @@ class OrderAdmin(admin.ModelAdmin):
             'customer_name', 'phone', 'whatsapp_link', 'phone_link', 'email', 'country', 'country_name',
             'city', 'city_name', 'address', 'notes',
         )}),
-        ('Money', {'fields': ('subtotal', 'shipping_fee', 'total')}),
+        ('Money', {'fields': ('subtotal', 'shipping_fee', 'shipping_waived', 'total')}),
         ('Records', {'classes': ('collapse',), 'fields': (
             'whatsapp_message', 'idempotency_key', 'request_hash', 'ip_hash',
         )}),
@@ -402,7 +402,7 @@ class CustomerProfileAdmin(admin.ModelAdmin):
 class CityInline(admin.TabularInline):
     model = City
     extra = 0
-    fields = ('name_ar', 'name_en', 'is_active', 'sort_order')
+    fields = ('name_ar', 'name_en', 'shipping_fee', 'is_active', 'sort_order')
 
 
 @admin.register(Country)
@@ -418,7 +418,7 @@ class CountryAdmin(admin.ModelAdmin):
 
 @admin.register(StoreSettings)
 class StoreSettingsAdmin(admin.ModelAdmin):
-    list_display = ('__str__', 'whatsapp_number', 'shipping_fee', 'order_max_items')
+    list_display = ('__str__', 'whatsapp_number', 'shipping_fee', 'free_shipping_threshold', 'order_max_items')
 
     class Media:
         css = STORE_ADMIN_MEDIA

@@ -13682,6 +13682,10 @@
                         "format": "decimal",
                         "pattern": "^-?\\d{0,8}(?:\\.\\d{0,2})?$"
                     },
+                    "shipping_waived": {
+                        "type": "boolean",
+                        "description": "The free-shipping threshold removed the fee."
+                    },
                     "total": {
                         "type": "string",
                         "format": "decimal",
@@ -14637,6 +14641,9 @@
                         "format": "decimal",
                         "pattern": "^-?\\d{0,8}(?:\\.\\d{0,2})?$"
                     },
+                    "shipping_waived": {
+                        "type": "boolean"
+                    },
                     "total": {
                         "type": "string",
                         "format": "decimal",
@@ -14650,6 +14657,7 @@
                     "items",
                     "reference",
                     "shipping_fee",
+                    "shipping_waived",
                     "subtotal",
                     "total",
                     "whatsapp_url"
@@ -15725,7 +15733,8 @@
                     "shipping_fee": {
                         "type": "string",
                         "format": "decimal",
-                        "pattern": "^-?\\d{0,8}(?:\\.\\d{0,2})?$"
+                        "pattern": "^-?\\d{0,8}(?:\\.\\d{0,2})?$",
+                        "description": "Default delivery fee, used for any city that has no fee of its own."
                     },
                     "shipping_note": {
                         "type": "string",
@@ -15736,6 +15745,17 @@
                         "maximum": 9223372036854775807,
                         "minimum": 0,
                         "format": "int64"
+                    },
+                    "free_shipping_threshold": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,8}(?:\\.\\d{0,2})?$",
+                        "nullable": true,
+                        "description": "Orders whose products total at least this amount ship free. Leave empty to turn off."
+                    },
+                    "announcement_text": {
+                        "type": "string",
+                        "description": "Messages for the moving bar at the top of the site, one per line."
                     }
                 }
             },
@@ -15825,6 +15845,12 @@
                         "items": {
                             "$ref": "#/components/schemas/CartItemInputRequest"
                         }
+                    },
+                    "city": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true,
+                        "description": "City id for the delivery fee; omitted or unknown uses the default fee."
                     }
                 },
                 "required": [
@@ -15850,15 +15876,35 @@
                         "format": "decimal",
                         "pattern": "^-?\\d{0,8}(?:\\.\\d{0,2})?$"
                     },
+                    "shipping_waived": {
+                        "type": "boolean",
+                        "description": "True when the free-shipping threshold removed a fee."
+                    },
                     "total": {
                         "type": "string",
                         "format": "decimal",
                         "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$"
+                    },
+                    "free_shipping_threshold": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,8}(?:\\.\\d{0,2})?$",
+                        "nullable": true
+                    },
+                    "free_shipping_remaining": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+                        "nullable": true,
+                        "description": "How much more to add for free shipping; 0 once reached, null when the offer is off."
                     }
                 },
                 "required": [
+                    "free_shipping_remaining",
+                    "free_shipping_threshold",
                     "items",
                     "shipping_fee",
+                    "shipping_waived",
                     "subtotal",
                     "total"
                 ]

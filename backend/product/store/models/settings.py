@@ -15,7 +15,17 @@ class StoreSettings(TimeStampedModel):
     whatsapp_number = models.CharField(
         max_length=20, default='201026269640', help_text='International digits only, no + (used in wa.me links).',
     )
-    shipping_fee = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0'))
+    shipping_fee = models.DecimalField(
+        max_digits=10, decimal_places=2, default=Decimal('0'),
+        help_text='Default delivery fee, used for any city that has no fee of its own.',
+    )
+    free_shipping_threshold = models.DecimalField(
+        max_digits=10, decimal_places=2, null=True, blank=True, default=Decimal('1500'),
+        help_text='Orders whose products total at least this amount ship free. Leave empty to turn off.',
+    )
+    announcement_text = models.TextField(
+        blank=True, help_text='Messages for the moving bar at the top of the site, one per line.',
+    )
     shipping_note = models.CharField(max_length=255, blank=True)
     order_max_items = models.PositiveIntegerField(default=20)
 

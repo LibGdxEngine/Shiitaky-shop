@@ -58,7 +58,10 @@ class ImageSerializer(serializers.Serializer):
 class PublicSettingsSerializer(serializers.ModelSerializer):
     class Meta:
         model = StoreSettings
-        fields = ['whatsapp_number', 'shipping_fee', 'shipping_note', 'order_max_items']
+        fields = [
+            'whatsapp_number', 'shipping_fee', 'shipping_note', 'order_max_items',
+            'free_shipping_threshold', 'announcement_text',
+        ]
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -295,6 +298,10 @@ class CartItemInputSerializer(serializers.Serializer):
 
 class QuoteRequestSerializer(serializers.Serializer):
     items = CartItemInputSerializer(many=True, allow_empty=True, max_length=ORDER_MAX_LINES)
+    city = serializers.UUIDField(
+        required=False, allow_null=True, default=None,
+        help_text='City id for the delivery fee; omitted or unknown uses the default fee.',
+    )
 
 
 class QuoteLineSerializer(serializers.Serializer):
@@ -315,7 +322,13 @@ class QuoteResponseSerializer(serializers.Serializer):
     items = QuoteLineSerializer(many=True)
     subtotal = serializers.DecimalField(max_digits=12, decimal_places=2)
     shipping_fee = serializers.DecimalField(max_digits=10, decimal_places=2)
+    shipping_waived = serializers.BooleanField(help_text='True when the free-shipping threshold removed a fee.')
     total = serializers.DecimalField(max_digits=12, decimal_places=2)
+    free_shipping_threshold = serializers.DecimalField(max_digits=10, decimal_places=2, allow_null=True)
+    free_shipping_remaining = serializers.DecimalField(
+        max_digits=12, decimal_places=2, allow_null=True,
+        help_text='How much more to add for free shipping; 0 once reached, null when the offer is off.',
+    )
 
 
 class OrderCreateSerializer(serializers.Serializer):
@@ -352,5 +365,6 @@ class OrderCreatedSerializer(serializers.Serializer):
     items = OrderLineSerializer(many=True)
     subtotal = serializers.DecimalField(max_digits=12, decimal_places=2)
     shipping_fee = serializers.DecimalField(max_digits=10, decimal_places=2)
+    shipping_waived = serializers.BooleanField()
     total = serializers.DecimalField(max_digits=12, decimal_places=2)
     whatsapp_url = serializers.CharField()

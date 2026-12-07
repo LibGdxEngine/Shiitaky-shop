@@ -56,7 +56,9 @@ def build_message(order, items, *, collapse_after=None, address=None, notes=None
     if hidden:
         lines.append(f'+ {hidden} منتجات أخرى (التفاصيل محفوظة في الطلب {ltr(order.reference)})')
     lines.append(SEPARATOR)
-    if order.shipping_fee:
+    if order.shipping_waived:
+        lines.append(f'الإجمالي: {money(order.total)} {CURRENCY}  (الشحن مجاني)')
+    elif order.shipping_fee:
         lines.append(
             f'الإجمالي: {money(order.total)} {CURRENCY}  (شامل الشحن: {money(order.shipping_fee)} {CURRENCY})'
         )

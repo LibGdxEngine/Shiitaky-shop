@@ -7,11 +7,11 @@ import type { Metadata } from "next";
  */
 export const SITE_NAME = "شيتاكي";
 export const SITE_NAME_EN = "Shiitake";
-export const SITE_TAGLINE = "عسل وأعشاب ومكملات طبيعية";
+export const SITE_TAGLINE = "مكملات صحية طبيعية لكل احتياج";
 export const SITE_DESCRIPTION =
-  "شيتاكي: عسل طبيعي، أعشاب، مكملات غذائية، ماتشا يابانية، زيوت خام وبهارات جلوتين فري. توصيل لكل محافظات مصر والدفع عند الاستلام.";
+  "شيتاكي: مكملات صحية وتركيبات طبيعية لكل احتياج: الهضم والقولون، تنظيم السكر، الضغط، المناعة والطاقة. ومعاها عسل طبيعي، أعشاب وزيوت خام. توصيل لكل محافظات مصر والدفع عند الاستلام.";
 export const SITE_LOCALE = "ar_EG";
-export const THEME_COLOR = "#0A2B1E";
+export const THEME_COLOR = "#343A12";
 export const LOGO_PATH = "/shiitakee/img/brand/logo.webp";
 export const DEFAULT_OG_IMAGE = { url: "/brand/og-default.png", width: 1200, height: 630, alt: `${SITE_NAME} — ${SITE_TAGLINE}` };
 export const FACEBOOK_URL = "https://facebook.com/profile.php?id=61551621464440";
