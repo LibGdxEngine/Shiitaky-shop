@@ -230,3 +230,14 @@ it("renders an empty payload without crashing (the backend-less build fallback)"
   expect(screen.getByRole("heading", { level: 1 })).toBeDefined();
   expect(screen.queryByRole("tablist")).toBeNull();
 });
+
+it("shows the Egyptian address and phone in the footer, and links the three policy pages", () => {
+  const { container } = render(<Page />);
+  // The founder quote has a <footer> too, so pick the site footer by its class.
+  const footer = within(container.querySelector<HTMLElement>("footer.foot")!);
+  expect(footer.getByText(/مدينة العبور، الحي التاسع، منطقة عباس العقاد، القليوبية، مصر/)).toBeDefined();
+  expect(footer.getByRole("link", { name: /هاتف/ }).getAttribute("href")).toBe("tel:+201044705350");
+  expect(footer.getByRole("link", { name: "الشحن والتوصيل" }).getAttribute("href")).toBe("/shipping-policy");
+  expect(footer.getByRole("link", { name: "الاسترجاع" }).getAttribute("href")).toBe("/refund-policy");
+  expect(footer.getByRole("link", { name: "الخصوصية" }).getAttribute("href")).toBe("/privacy-policy");
+});

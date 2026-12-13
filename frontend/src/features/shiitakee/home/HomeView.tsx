@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { STORE_ADDRESS, STORE_GEO, STORE_PHONE } from "../contact";
 import { blogHref, categoryHref, fmt, localPhone } from "../format";
 import type { CatalogStats, Home, HomePost, ProductCardData, StoreCategory } from "../types";
 import { ArrowIcon, ChevronIcon } from "../ui/icons";
@@ -307,7 +308,7 @@ function Branch({ whatsapp }: { whatsapp: string }) {
         <p className="kicker">الفرع</p>
         <h2 className="h2">زورنا في العبور</h2>
         <p style={{ fontSize: 17, color: "var(--ink-2)" }}>
-          مدينة العبور، الحي التاسع، منطقة عباس العقاد
+          {STORE_ADDRESS}
           <br />
           <span className="todo" style={{ fontSize: "inherit" }}>
             [مواعيد العمل]
@@ -322,13 +323,13 @@ function Branch({ whatsapp }: { whatsapp: string }) {
               واتساب: <strong dir="ltr">{localPhone(whatsapp)}</strong>
             </a>
           ) : null}
-          <a className="lnk" href="tel:+201044705350">
-            اتصال: <strong dir="ltr">01044705350</strong>
+          <a className="lnk" href={`tel:+${STORE_PHONE}`}>
+            اتصال: <strong dir="ltr">{localPhone(STORE_PHONE)}</strong>
           </a>
         </div>
         <a
           className="btn btn--outline"
-          href="https://maps.google.com/?q=30.215385,31.453091"
+          href={`https://maps.google.com/?q=${STORE_GEO.latitude},${STORE_GEO.longitude}`}
           style={{ alignSelf: "flex-start" }}
         >
           افتح على الخريطة
@@ -339,7 +340,7 @@ function Branch({ whatsapp }: { whatsapp: string }) {
           title="خريطة موقع فرع شيتاكي في العبور"
           loading="lazy"
           referrerPolicy="no-referrer"
-          src="https://maps.google.com/maps?q=30.215385,31.453091&z=15&hl=ar&output=embed"
+          src={`https://maps.google.com/maps?q=${STORE_GEO.latitude},${STORE_GEO.longitude}&z=15&hl=ar&output=embed`}
         />
       </div>
     </section>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { STORE_GEO, STORE_PHONE, STORE_POSTAL_ADDRESS } from "@/features/shiitakee/contact";
 import { HomeView } from "@/features/shiitakee/home/HomeView";
 import {
   FACEBOOK_URL,
@@ -36,8 +37,9 @@ export default async function HomePage() {
     image: absoluteUrl(LOGO_PATH),
     description: SITE_DESCRIPTION,
     sameAs: [FACEBOOK_URL, ...(whatsapp ? [`https://wa.me/${whatsapp}`] : [])],
-    address: { "@type": "PostalAddress", addressCountry: "EG" },
-    geo: { "@type": "GeoCoordinates", latitude: 30.215385, longitude: 31.453091 },
+    address: STORE_POSTAL_ADDRESS,
+    telephone: `+${STORE_PHONE}`,
+    geo: { "@type": "GeoCoordinates", ...STORE_GEO },
     paymentAccepted: "Cash on delivery",
     currenciesAccepted: "EGP",
     ...(whatsapp

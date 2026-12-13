@@ -2,7 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { AccountSlot } from "../account/AccountSlot";
 import { CartAnnouncer, CartButton } from "../cart/CartButton";
+import { STORE_ADDRESS_FULL, STORE_PHONE, intlPhone } from "../contact";
 import { TabLink } from "../home/TabLink";
+import { POLICIES } from "../policy/policies";
 import { SearchBox } from "../search/SearchBox";
 import { WishlistButton } from "../wishlist/WishlistButton";
 import { DEFAULT_ANNOUNCEMENTS } from "./announcements";
@@ -92,18 +94,18 @@ function SiteFooter({ whatsapp }: { whatsapp: string }) {
           </div>
           <div className="foot-col">
             <strong>السياسات</strong>
-            <Link className="lnk" href="/#top">
-              الشحن والتوصيل
-            </Link>
-            <Link className="lnk" href="/#top">
-              الاسترجاع
-            </Link>
-            <Link className="lnk" href="/#top">
-              الخصوصية
-            </Link>
+            {POLICIES.map((p) => (
+              <Link key={p.href} className="lnk" href={p.href}>
+                {p.label}
+              </Link>
+            ))}
           </div>
           <div className="foot-col">
             <strong>تواصل</strong>
+            <address className="foot-addr">{STORE_ADDRESS_FULL}</address>
+            <a className="lnk" href={`tel:+${STORE_PHONE}`}>
+              هاتف: <span dir="ltr">{intlPhone(STORE_PHONE)}</span>
+            </a>
             <Link className="lnk" href="/#branch">
               الفرع
             </Link>

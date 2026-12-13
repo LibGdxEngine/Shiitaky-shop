@@ -23,4 +23,7 @@ it("lists products with absolute, encoded URLs and their main image", async () =
   expect(entries.find((e) => e.url.endsWith("/products/plain"))).not.toHaveProperty("images");
   expect(entries.map((e) => e.url)).toContain(`https://shop.example/categories/${encodeURIComponent("أعشاب")}`);
   expect(entries[0].url).toBe("https://shop.example/");
+  for (const path of ["/shipping-policy", "/refund-policy", "/privacy-policy"]) {
+    expect(entries.map((e) => e.url)).toContain(`https://shop.example${path}`);
+  }
 });

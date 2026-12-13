@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogHref, categoryHref, productHref } from "@/features/shiitakee/format";
+import { POLICIES } from "@/features/shiitakee/policy/policies";
 import { absoluteUrl } from "@/features/shiitakee/seo";
 import { storefrontApi } from "@/lib/api/storefront";
 
@@ -18,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1 },
     { url: absoluteUrl("/shop"), changeFrequency: "daily", priority: 0.8 },
     { url: absoluteUrl("/blog"), changeFrequency: "weekly", priority: 0.6 },
+    ...POLICIES.map((p) => ({ url: absoluteUrl(p.href), changeFrequency: "yearly" as const, priority: 0.3 })),
     ...slugs.categories.map((c) => ({ url: absoluteUrl(categoryHref(c.slug ?? "")), lastModified: c.updated_at, priority: 0.7 })),
     ...slugs.products.map((p) => ({
       url: absoluteUrl(productHref(p.slug ?? "")),

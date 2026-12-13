@@ -326,6 +326,7 @@
 .sk .foot-col{display:flex;flex-direction:column;gap:2px;font-size:15px}
 .sk .foot-col strong{color:var(--cream);margin-bottom:6px}
 .sk .foot-col a,.sk .foot-col span{padding:9px 0}
+.sk .foot-addr{padding:9px 0;font-style:normal;line-height:1.7}
 .sk .legal{padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:13px}
 @keyframes sk-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes sk-fade{from{opacity:0}to{opacity:1}}
@@ -662,6 +663,13 @@ html.sk-lock{overflow:hidden}
 .sk .prose a{color:var(--green-600);text-decoration:underline;text-underline-offset:3px}
 .sk .prose img{border-radius:14px;height:auto}
 .sk .prose blockquote{margin:0;padding:6px 18px;border-inline-start:3px solid var(--gold);color:var(--ink)}
+.sk .policy{display:flex;flex-direction:column;gap:32px}
+.sk .policy .prose>:first-child{margin-top:0}
+.sk .policy-en{padding-top:32px;border-top:1px solid var(--line);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.75}
+.sk .policy-en h2,.sk .policy-en h3{font-family:inherit}
+.sk .policy-en .policy-en-title{font-size:26px}
+.sk .policy-contact{display:flex;flex-direction:column;gap:6px;max-width:560px;padding:18px 20px;border-radius:16px;background:var(--tint);color:var(--ink);font-style:normal}
+.sk .policy-links{display:flex;flex-wrap:wrap;gap:4px 28px}
 .sk .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:18px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;scrollbar-width:thin}
 .sk .rail>*{scroll-snap-align:start}
 @media (max-width:640px){.sk .rail{grid-auto-columns:72%}}
