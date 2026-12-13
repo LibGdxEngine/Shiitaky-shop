@@ -301,7 +301,7 @@
 .sk .steps .num{font-weight:800;font-size:28px;line-height:1.2;color:var(--green-600);min-width:34px}
 .sk .steps strong{display:block;font-size:18px}
 .sk .steps span:not(.num){color:var(--ink-2)}
-.sk .story{background:var(--green-800);color:var(--cream)}
+.sk .story{margin-top:96px;background:var(--green-800);color:var(--cream)}
 .sk .story-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:64px;align-items:center;padding-block:96px}
 .sk .portrait{aspect-ratio:4/5;width:100%;max-width:380px;justify-self:center;margin:0;border-radius:18px;overflow:hidden;background:var(--green-900);box-shadow:0 0 0 1px rgba(201,162,75,.45),0 40px 70px -40px rgba(0,0,0,.8)}
 .sk .portrait img{display:block;width:100%;height:100%;object-fit:cover}
