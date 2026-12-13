@@ -1,4 +1,4 @@
-from typing import Any, Dict, Protocol
+from typing import Any, Dict, List, Protocol
 
 
 class WhatsAppProvider(Protocol):
@@ -12,9 +12,11 @@ class WhatsAppProvider(Protocol):
         *,
         to: str,
         template_name: str,
-        variables: Dict[str, Any],
+        params: List[str],
+        language: str,
+        idempotency_key: str | None = None,
     ) -> Dict[str, Any]:
         """
-        Send a templated WhatsApp message to the specified recipient.
+        Send an approved WhatsApp template, filling its positional parameters in order.
         """
         ...

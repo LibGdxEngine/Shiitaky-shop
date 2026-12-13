@@ -7,7 +7,6 @@ from django.utils import timezone
 from apps.accounts.models import User
 
 SEND_EMAIL = "apps.notifications.tasks.send_email.delay"
-SEND_WHATSAPP = "apps.messaging.tasks.send_verification_message.delay"
 GOOGLE_ENABLED = {"google": {"client_id": "test-client-id.apps.googleusercontent.com"}}
 VERIFY_TARGET = "apps.accounts.services.social.google.google_id_token.verify_oauth2_token"
 

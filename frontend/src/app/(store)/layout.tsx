@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { storeFontVariables } from "@/features/shiitakee/fonts";
 import { MarketingTags } from "@/features/shiitakee/MarketingTags";
+import { MudrikWidget } from "@/features/shiitakee/MudrikWidget";
 import {
   DEFAULT_OG_IMAGE,
   SITE_DESCRIPTION,
@@ -84,6 +85,7 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
     <div className={storeFontVariables}>
       {children}
       <MarketingTags />
+      <MudrikWidget />
     </div>
   );
 }

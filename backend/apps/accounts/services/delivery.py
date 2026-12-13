@@ -1,10 +1,13 @@
 """
-The one place that sends a verification code. It dispatches on the challenge's channel, so no
-call site picks WhatsApp or email by itself and a resend always uses the original channel.
+The one place that sends a verification code. Codes are only ever emailed.
 """
+import logging
+
 from django.db import transaction
 
 from apps.accounts.models import VerificationChannel, VerificationPurpose
+
+logger = logging.getLogger(__name__)
 
 EMAIL_SUBJECTS = {
     VerificationPurpose.PASSWORD_RESET: "كود استرجاع كلمة السر — شيتاكي",
@@ -31,20 +34,17 @@ def deliver_challenge(challenge, code: str) -> None:
     """
     challenge_id = str(challenge.id)
 
-    if challenge.channel == VerificationChannel.EMAIL:
-        from apps.notifications.tasks import send_email
-
-        to = challenge.destination
-        subject, body = _email_content(challenge, code)
-        prefix = "pwreset" if challenge.purpose == VerificationPurpose.PASSWORD_RESET else "otp"
-        key = f"{prefix}-{challenge_id}-{challenge.resend_count}"
-        transaction.on_commit(
-            lambda: send_email.delay(to, subject, body, idempotency_key=key), robust=True,
-        )
+    if challenge.channel != VerificationChannel.EMAIL:
+        # Legacy non-email challenges (old WhatsApp rows) have no delivery path any more.
+        logger.warning("Verification challenge %s is not an email challenge; not sent.", challenge_id)
         return
 
-    from apps.messaging.tasks import send_verification_message
+    from apps.notifications.tasks import send_email
 
+    to = challenge.destination
+    subject, body = _email_content(challenge, code)
+    prefix = "pwreset" if challenge.purpose == VerificationPurpose.PASSWORD_RESET else "otp"
+    key = f"{prefix}-{challenge_id}-{challenge.resend_count}"
     transaction.on_commit(
-        lambda: send_verification_message.delay(challenge_id, code), robust=True,
+        lambda: send_email.delay(to, subject, body, idempotency_key=key), robust=True,
     )

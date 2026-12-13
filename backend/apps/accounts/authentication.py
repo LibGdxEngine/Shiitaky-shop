@@ -20,7 +20,7 @@ def _allows_customer_scope(match) -> bool:
 class VersionedJWTAuthentication(JWTAuthentication):
     """
     Custom JWT Authentication that verifies token_version claim against user.token_version.
-    Whenever user.token_version increments (e.g. password reset, phone change, deletion pending,
+    Whenever user.token_version increments (e.g. password reset, email change, deletion pending,
     manual session revocation), existing JWT access & refresh tokens become invalid immediately.
     """
 
@@ -33,10 +33,6 @@ class VersionedJWTAuthentication(JWTAuthentication):
             match = request.resolver_match
             allowed = {
                 "me": {"GET", "HEAD", "OPTIONS"},
-                "phone_change_initiate": {"POST", "OPTIONS"},
-                "phone_change_confirm": {"POST", "OPTIONS"},
-                "verification_confirm": {"POST", "OPTIONS"},
-                "verification_resend": {"POST", "OPTIONS"},
                 "email_verify_request": {"POST", "OPTIONS"},
                 "email_verify_confirm": {"POST", "OPTIONS"},
                 "logout": {"POST", "OPTIONS"},

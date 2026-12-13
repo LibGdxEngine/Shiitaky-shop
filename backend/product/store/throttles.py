@@ -115,6 +115,11 @@ class StoreReviewsThrottle(StoreIPThrottle):
     scope = 'store-reviews'
 
 
+class StoreAgentLookupThrottle(StoreIPThrottle):
+    scope = 'store-agent-lookup'
+    exempt_isr = False
+
+
 class StoreOrdersIPThrottle(StoreIPThrottle):
     scope = 'store-orders-ip'
 

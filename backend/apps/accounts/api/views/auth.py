@@ -8,7 +8,6 @@ from rest_framework_simplejwt.views import TokenRefreshView
 from apps.accounts.api.serializers.auth import SessionTokenRefreshSerializer
 
 from apps.accounts.api.serializers import (
-    SignupSerializer,
     LoginSerializer,
     LogoutSerializer,
     PasswordForgotSerializer,
@@ -21,7 +20,6 @@ from apps.accounts.phone import mask_phone
 from apps.accounts.services.password import resend_password_reset
 from apps.accounts.throttles import AuthPasswordThrottle
 from apps.accounts.services import (
-    signup_user,
     authenticate_user,
     issue_tokens_for_user,
     revoke_refresh_token,
@@ -35,26 +33,6 @@ from apps.accounts.services import (
 
 class SessionTokenRefreshView(TokenRefreshView):
     serializer_class = SessionTokenRefreshSerializer
-
-
-class SignupView(APIView):
-    permission_classes = [AllowAny]
-
-    def post(self, request):
-        serializer = SignupSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-
-        try:
-            result = signup_user(
-                email=serializer.validated_data["email"],
-                phone=serializer.validated_data["phone"],
-                password=serializer.validated_data["password"],
-                first_name=serializer.validated_data.get("first_name", ""),
-                last_name=serializer.validated_data.get("last_name", ""),
-            )
-            return Response(result, status=status.HTTP_201_CREATED)
-        except ValidationError as exc:
-            return validation_error_response(exc)
 
 
 class LoginView(APIView):

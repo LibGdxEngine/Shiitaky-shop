@@ -23,15 +23,6 @@ class ApiSchemaTests(SimpleTestCase):
                 self.assertEqual(operation['responses'], alias_operation['responses'])
                 self.assertEqual(operation.get('requestBody'), alias_operation.get('requestBody'))
 
-    def test_deletion_requires_password_and_returns_challenge(self):
-        operation = self.schema['paths']['/api/v1/auth/me/']['delete']
-        self.assertTrue(operation['requestBody']['required'])
-        request_ref = operation['requestBody']['content']['application/json']['schema']['$ref']
-        request_schema = self.schema['components']['schemas'][request_ref.rsplit('/', 1)[1]]
-        self.assertEqual(request_schema['required'], ['password'])
-        self.assertIn('200', operation['responses'])
-        self.assertNotIn('204', operation['responses'])
-
     def test_notification_patch_has_no_input_but_put_requires_content(self):
         operations = self.schema['paths']['/api/notifications/{id}/read/']
         self.assertNotIn('requestBody', operations['patch'])
@@ -45,9 +36,11 @@ class ApiSchemaTests(SimpleTestCase):
         self.assertIn('requires_phone', schemas['SocialAuthResponse']['required'])
         self.assertNotIn('password', schemas['AuthTokens']['properties'])
 
-    def test_verification_describes_both_runtime_shapes(self):
-        schemas = self.schema['components']['schemas']
-        self.assertEqual(len(schemas['VerificationConfirmed']['oneOf']), 2)
+    def test_whatsapp_code_endpoints_are_not_documented(self):
+        paths = self.schema['paths']
+        for path in ('/api/v1/auth/signup/', '/api/v1/auth/verification/confirm/', '/api/v1/auth/phone/change/'):
+            self.assertNotIn(path, paths)
+        self.assertNotIn('delete', paths['/api/v1/auth/me/'])
 
     def test_read_only_diagnostics_match_current_health_shapes(self):
         schemas = self.schema['components']['schemas']

@@ -1,6 +1,7 @@
 from django.urls import include, path
 
 from product.store import views
+from product.store.agent import CustomerLookupView
 
 app_name = 'store'
 
@@ -19,4 +20,5 @@ urlpatterns = [
     path('cart/quote/', views.CartQuoteView.as_view(), name='cart_quote'),
     path('orders/', views.OrderCreateView.as_view(), name='order_create'),
     path('account/', include('product.store.account.urls')),
+    path('agent/customer-lookup/', CustomerLookupView.as_view(), name='agent_customer_lookup'),
 ]

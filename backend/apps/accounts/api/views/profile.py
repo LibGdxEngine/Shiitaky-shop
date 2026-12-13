@@ -7,23 +7,17 @@ from rest_framework.views import APIView
 
 from apps.accounts.api.serializers import (
     UserProfileSerializer,
-    PhoneChangeInitiateSerializer,
-    PhoneChangeConfirmSerializer,
     EmailChangeSerializer,
-    AccountDeletionInitiateSerializer,
 )
 from apps.accounts.services import (
     update_profile,
-    initiate_phone_change,
-    confirm_phone_change,
     change_email,
-    initiate_account_deletion,
 )
 
 
 class UserProfileView(APIView):
     """
-    Retrieve or update authenticated user profile, or initiate sensitive step-up account deletion.
+    Retrieve or update the authenticated user profile.
     """
     permission_classes = [IsAuthenticated]
 
@@ -43,60 +37,6 @@ class UserProfileView(APIView):
             avatar_url=serializer.validated_data.get("avatar_url"),
         )
         return Response(UserProfileSerializer(user).data, status=status.HTTP_200_OK)
-
-    def delete(self, request):
-        serializer = AccountDeletionInitiateSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-
-        try:
-            result = initiate_account_deletion(
-                user=request.user,
-                password=serializer.validated_data["password"],
-            )
-            return Response(result, status=status.HTTP_200_OK)
-        except ValidationError as exc:
-            return validation_error_response(exc)
-
-
-class PhoneChangeInitiateView(APIView):
-    """
-    Phase 1: Validate new phone number and issue OTP challenge to the NEW number.
-    """
-    permission_classes = [IsAuthenticated]
-
-    def post(self, request):
-        serializer = PhoneChangeInitiateSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-
-        try:
-            result = initiate_phone_change(
-                user=request.user,
-                new_phone=serializer.validated_data["new_phone"],
-            )
-            return Response(result, status=status.HTTP_200_OK)
-        except ValidationError as exc:
-            return validation_error_response(exc)
-
-
-class PhoneChangeConfirmView(APIView):
-    """
-    Phase 2: Confirm OTP received on the new phone, update user phone number, and rotate sessions.
-    """
-    permission_classes = [IsAuthenticated]
-
-    def post(self, request):
-        serializer = PhoneChangeConfirmSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-
-        try:
-            confirm_phone_change(
-                user=request.user,
-                challenge_id=str(serializer.validated_data["challenge_id"]),
-                code=serializer.validated_data["code"],
-            )
-            return Response({"message": "Phone number updated successfully."}, status=status.HTTP_200_OK)
-        except ValidationError as exc:
-            return validation_error_response(exc)
 
 
 class EmailChangeView(APIView):

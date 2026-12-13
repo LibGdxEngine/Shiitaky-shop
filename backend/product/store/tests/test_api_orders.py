@@ -366,6 +366,45 @@ class OrderNotificationTests(OrderTestBase):
         self.assertEqual(Order.objects.count(), 1)
 
 
+@override_settings(
+    WHATSAPP_ORDER_TEMPLATE='order_confirmation',
+    HIREAGENTS_CONNECTIONS={'support': {'channel_id': '101', 'api_key': 'k'}},
+)
+class OrderConfirmationTests(OrderTestBase):
+    @mock.patch('product.store.tasks.send_order_confirmation.delay')
+    def test_placing_an_order_queues_one_confirmation(self, delay):
+        with self.captureOnCommitCallbacks(execute=True):
+            body = order_body([(self.honey, 2)])
+            self.assertEqual(self.post(body).status_code, 201)
+            self.assertEqual(self.post(body).status_code, 200)  # replay
+        order = Order.objects.get()
+        delay.assert_called_once_with(str(order.pk))
+
+    @override_settings(WHATSAPP_ORDER_TEMPLATE='')
+    @mock.patch('product.store.tasks.send_order_confirmation.delay')
+    def test_no_template_queues_nothing(self, delay):
+        with self.captureOnCommitCallbacks(execute=True):
+            self.assertEqual(self.post(order_body([(self.honey, 1)])).status_code, 201)
+        delay.assert_not_called()
+
+    @mock.patch('apps.messaging.services.send_whatsapp_template')
+    def test_task_sends_template_with_order_params(self, send):
+        from product.store.tasks import send_order_confirmation
+
+        with self.captureOnCommitCallbacks(execute=False):
+            self.assertEqual(self.post(order_body([(self.honey, 2)])).status_code, 201)
+        order = Order.objects.get()
+        self.assertTrue(send_order_confirmation.apply(args=[str(order.pk)]).get())
+        self.assertTrue(send_order_confirmation.apply(args=[str(order.pk)]).get())
+        send.assert_called_once()
+        kwargs = send.call_args.kwargs
+        self.assertEqual(kwargs['to'], '+201012345678')
+        self.assertEqual(kwargs['template_name'], 'order_confirmation')
+        self.assertEqual(kwargs['connection_name'], 'support')
+        self.assertEqual(kwargs['params'][:2], ['أحمد علي', order.reference])
+        self.assertEqual(kwargs['idempotency_key'], f'order-{order.pk}-confirmation')
+
+
 class CartQuoteTests(OrderTestBase):
     def quote(self, items, **extra):
         return self.client.post(QUOTE, {'items': items}, content_type='application/json', **extra)

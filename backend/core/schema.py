@@ -1,29 +1,18 @@
 """Explicit contracts for APIViews and shared errors not inferred by DRF."""
 from drf_spectacular.openapi import AutoSchema
 from drf_spectacular.utils import (
-    OpenApiParameter, OpenApiResponse, PolymorphicProxySerializer, extend_schema,
+    OpenApiParameter, OpenApiResponse, extend_schema,
     extend_schema_view,
 )
 from rest_framework import serializers
 
 from apps.accounts.api import serializers as accounts
 from apps.accounts.api import views as auth
-from apps.accounts.models import UserStatus, VerificationPurpose
+from apps.accounts.models import UserStatus
 
 
 class ContractAutoSchema(AutoSchema):
-    def _get_request_body(self, direction='request'):
-        # Spectacular normally omits DELETE bodies. Account deletion requires
-        # password confirmation, unlike the platform's ordinary resource deletes.
-        if self.method == 'DELETE' and isinstance(self.view, auth.UserProfileView):
-            schema, required = self._get_request_for_media_type(
-                self.get_request_serializer(), direction,
-            )
-            return {
-                'content': {media: {'schema': schema} for media in self.map_parsers()},
-                'required': required,
-            }
-        return super()._get_request_body(direction)
+    """The project's schema class; kept as the extension point named in REST_FRAMEWORK settings."""
 
 
 class TokenUserSerializer(serializers.Serializer):
@@ -53,14 +42,6 @@ class MessageResponseSerializer(serializers.Serializer):
     message = serializers.CharField()
 
 
-class SignupVerificationSerializer(AuthTokensSerializer):
-    message = serializers.CharField()
-
-
-class PurposeVerificationSerializer(MessageResponseSerializer):
-    purpose = serializers.ChoiceField(choices=VerificationPurpose.choices)
-
-
 class VerificationResentSerializer(MessageResponseSerializer):
     expires_in = serializers.IntegerField()
 
@@ -76,12 +57,6 @@ class EmailVerifyRequestedSerializer(serializers.Serializer):
 
 class PasswordResetVerifiedSerializer(MessageResponseSerializer):
     reset_token = serializers.CharField()
-
-
-class AccountDeletionChallengeSerializer(MessageResponseSerializer):
-    verification_required = serializers.BooleanField()
-    challenge_id = serializers.UUIDField()
-    destination = serializers.CharField()
 
 
 class SocialProvidersSerializer(serializers.Serializer):
@@ -118,21 +93,17 @@ def annotate_views():
     from rest_framework_simplejwt.serializers import TokenRefreshSerializer, TokenVerifySerializer
 
     post_contracts = [
-        (auth.SignupView, accounts.SignupSerializer, accounts.VerificationChallengeResponseSerializer, 201),
         (auth.LoginView, accounts.LoginSerializer, AuthTokensSerializer, 200),
         (auth.LogoutView, accounts.LogoutSerializer, MessageResponseSerializer, 200),
         (auth.PasswordForgotView, accounts.PasswordForgotSerializer, PasswordForgotResponseSerializer, 200),
         (auth.PasswordResetVerifyView, accounts.PasswordResetVerifySerializer, PasswordResetVerifiedSerializer, 200),
         (auth.PasswordResetConfirmView, accounts.PasswordResetConfirmSerializer, MessageResponseSerializer, 200),
         (auth.PasswordChangeView, accounts.PasswordChangeSerializer, MessageResponseSerializer, 200),
-        (auth.VerificationResendView, accounts.VerificationResendSerializer, VerificationResentSerializer, 200),
         (auth.PasswordResetResendView, accounts.PasswordResetResendSerializer, VerificationResentSerializer, 200),
         (auth.EmailVerifyRequestView, None, EmailVerifyRequestedSerializer, 200),
         (auth.EmailVerifyConfirmView, accounts.EmailVerifyConfirmSerializer, MessageResponseSerializer, 200),
         (auth.SocialLinkRequestView, accounts.SocialLinkRequestSerializer, MessageResponseSerializer, 200),
         (auth.SocialLinkConfirmView, accounts.SocialLinkConfirmSerializer, MessageResponseSerializer, 200),
-        (auth.PhoneChangeInitiateView, accounts.PhoneChangeInitiateSerializer, accounts.VerificationChallengeResponseSerializer, 200),
-        (auth.PhoneChangeConfirmView, accounts.PhoneChangeConfirmSerializer, MessageResponseSerializer, 200),
         (auth.EmailChangeView, accounts.EmailChangeSerializer, MessageResponseSerializer, 200),
         (TokenObtainPairView, accounts.LoginSerializer, TokenPairSerializer, 200),
         (TokenRefreshView, TokenRefreshSerializer, TokenPairSerializer, 200),
@@ -141,14 +112,6 @@ def annotate_views():
     for view, request, response, status in post_contracts:
         extend_schema_view(post=extend_schema(request=request, responses={status: response}))(view)
 
-    extend_schema_view(post=extend_schema(
-        request=accounts.VerificationConfirmSerializer,
-        responses=PolymorphicProxySerializer(
-            component_name='VerificationConfirmed',
-            serializers=[SignupVerificationSerializer, PurposeVerificationSerializer],
-            resource_type_field_name=None,
-        ),
-    ))(auth.VerificationConfirmView)
     extend_schema_view(post=extend_schema(
         request=accounts.SocialAuthSerializer,
         responses={
@@ -163,7 +126,6 @@ def annotate_views():
     extend_schema_view(
         get=extend_schema(responses=accounts.UserProfileSerializer),
         patch=extend_schema(request=accounts.UserProfileSerializer, responses=accounts.UserProfileSerializer),
-        delete=extend_schema(request=accounts.AccountDeletionInitiateSerializer, responses={200: AccountDeletionChallengeSerializer}),
     )(auth.UserProfileView)
     extend_schema_view(patch=extend_schema(request=None))(NotificationMarkReadView)
     extend_schema(responses=HelloResponseSerializer)(hello_world)

@@ -1,7 +1,6 @@
 import logging
 import uuid
 from typing import Any, Dict
-from django.conf import settings
 from django.core import signing
 from django.core.exceptions import ValidationError
 from django.utils import timezone
@@ -39,10 +38,8 @@ def _even_out_timing() -> None:
 
 def _reset_destination(user: User):
     """
-    WhatsApp for a verified phone when the provider is configured, otherwise email.
+    Reset codes always go to the account's email.
     """
-    if user.phone and user.phone_verified_at and settings.WHATSAPP_PROVIDER_CONFIGURED:
-        return VerificationChannel.WHATSAPP, user.phone
     return VerificationChannel.EMAIL, user.email
 
 

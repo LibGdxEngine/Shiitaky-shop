@@ -215,6 +215,7 @@ def place_order(data, *, phone, country, city, lines, user, digest, ip_hash):
             )
         item_count = sum(item.quantity for item in items)
         notify_staff(order, item_count=item_count)
+        confirm_to_customer(order)
     logger.info('store.order_created', extra={
         'reference': order.reference, 'user_id': str(user.pk) if user else None,
         'item_count': item_count, 'total': str(order.total),
@@ -265,6 +266,26 @@ def notify_staff(order, *, item_count):
         safe_delay(
             send_email, recipient, subject, body, idempotency_key=f'order-notify-{order_id}',
             failure_event='order.notify_enqueue_failed', log_extra={'order_id': str(order_id)},
+        )
+
+    transaction.on_commit(enqueue, robust=True)
+
+
+def confirm_to_customer(order):
+    """
+    Queues the WhatsApp order confirmation after commit. The task itself skips when no approved
+    template is configured, so this is safe to call unconditionally.
+    """
+    if not settings.WHATSAPP_ORDER_TEMPLATE:
+        return
+    order_id = order.pk
+
+    def enqueue():
+        from product.store.tasks import send_order_confirmation
+
+        safe_delay(
+            send_order_confirmation, str(order_id),
+            failure_event='order.confirmation_enqueue_failed', log_extra={'order_id': str(order_id)},
         )
 
     transaction.on_commit(enqueue, robust=True)

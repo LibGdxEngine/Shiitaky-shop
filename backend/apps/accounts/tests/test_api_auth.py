@@ -7,84 +7,7 @@ from apps.accounts.services.verification import compute_code_digest
 
 
 class AuthAPITests(APITestCase):
-    @patch("apps.messaging.tasks.send_verification_message.delay")
-    def test_full_signup_and_verification_flow(self, mock_send):
-        # 1. Signup
-        signup_url = reverse("auth:signup")
-        signup_payload = {
-            "email": "newuser@example.com",
-            "phone": "01039811349",
-            "password": "StrongPassword123!",
-            "first_name": "Ahmed",
-            "last_name": "Test",
-        }
-        res = self.client.post(signup_url, signup_payload, format="json")
-        self.assertEqual(res.status_code, status.HTTP_201_CREATED)
-        self.assertTrue(res.data.get("verification_required"))
-        self.assertIn("challenge_id", res.data)
-        self.assertNotIn("code", res.data)  # Plain code is never leaked!
-
-        challenge_id = res.data["challenge_id"]
-
-        # Ensure user is pending and unverified
-        user = User.objects.get(email="newuser@example.com")
-        self.assertEqual(user.status, UserStatus.PENDING)
-        self.assertIsNone(user.phone_verified_at)
-        self.assertEqual(user.phone, "+201039811349")
-
-        # 2. Login attempt before verification fails with PHONE_VERIFICATION_REQUIRED
-        login_url = reverse("auth:login")
-        login_res = self.client.post(
-            login_url,
-            {"identifier": "newuser@example.com", "password": "StrongPassword123!"},
-            format="json",
-        )
-        self.assertEqual(login_res.status_code, status.HTTP_403_FORBIDDEN)
-        self.assertEqual(login_res.data["error"]["code"], "PHONE_VERIFICATION_REQUIRED")
-        self.assertEqual(login_res.data["error"]["context"]["email"], "newuser@example.com")
-        self.assertNotEqual(login_res.data["error"]["context"]["phone"], user.phone)
-        self.assertEqual(login_res.data["error"]["fields"], {})
-
-        # 3. Confirm verification
-        # For testing, compute digest for known code "123456"
-        challenge = VerificationChallenge.objects.get(id=challenge_id)
-        challenge.code_digest = compute_code_digest("123456")
-        challenge.save()
-
-        confirm_url = reverse("auth:verification_confirm")
-        confirm_res = self.client.post(
-            confirm_url,
-            {"challenge_id": challenge_id, "code": "123456"},
-            format="json",
-        )
-        self.assertEqual(confirm_res.status_code, status.HTTP_200_OK)
-        self.assertIn("access", confirm_res.data)
-        self.assertIn("refresh", confirm_res.data)
-
-        # User is now active and phone is verified
-        user.refresh_from_db()
-        self.assertEqual(user.status, UserStatus.ACTIVE)
-        self.assertIsNotNone(user.phone_verified_at)
-
-        # 4. Login with email
-        login_email_res = self.client.post(
-            login_url,
-            {"identifier": "newuser@example.com", "password": "StrongPassword123!"},
-            format="json",
-        )
-        self.assertEqual(login_email_res.status_code, status.HTTP_200_OK)
-        self.assertIn("access", login_email_res.data)
-
-        # 5. Login with phone
-        login_phone_res = self.client.post(
-            login_url,
-            {"identifier": "+201039811349", "password": "StrongPassword123!"},
-            format="json",
-        )
-        self.assertEqual(login_phone_res.status_code, status.HTTP_200_OK)
-        self.assertIn("access", login_phone_res.data)
-
-    @patch("apps.messaging.tasks.send_verification_message.delay")
+    @patch("apps.notifications.tasks.send_email.delay")
     def test_password_recovery_and_reset_flow(self, mock_send):
         user = User.objects.create_user(
             email="recover@example.com",
@@ -141,42 +64,13 @@ class AuthAPITests(APITestCase):
         )
         self.assertEqual(new_login.status_code, status.HTTP_200_OK)
 
-    @patch("apps.messaging.tasks.send_verification_message.delay")
-    def test_phone_change_flow(self, mock_send):
-        user = User.objects.create_user(
-            email="phonechange@example.com",
-            phone="+201011112222",
-            password="Password123!",
-            status=UserStatus.ACTIVE,
-        )
-        user.phone_verified_at = user.created_at
-        user.save()
-
-        self.client.force_authenticate(user=user)
-
-        # Phase 1: Initiate phone change
-        init_url = reverse("auth:phone_change_initiate")
-        init_res = self.client.post(init_url, {"new_phone": "01099998888"}, format="json")
-        self.assertEqual(init_res.status_code, status.HTTP_200_OK)
-        challenge_id = init_res.data["challenge_id"]
-
-        # User phone is NOT changed yet
-        user.refresh_from_db()
-        self.assertEqual(user.phone, "+201011112222")
-
-        # Phase 2: Confirm new phone with OTP
-        challenge = VerificationChallenge.objects.get(id=challenge_id)
-        challenge.code_digest = compute_code_digest("999111")
-        challenge.save()
-
-        confirm_url = reverse("auth:phone_change_confirm")
-        confirm_res = self.client.post(
-            confirm_url,
-            {"challenge_id": challenge_id, "code": "999111"},
-            format="json",
-        )
-        self.assertEqual(confirm_res.status_code, status.HTTP_200_OK)
-
-        user.refresh_from_db()
-        self.assertEqual(user.phone, "+201099998888")
-        self.assertEqual(user.token_version, 2)
+    def test_whatsapp_code_endpoints_are_gone(self):
+        for path in (
+            "/api/v1/auth/signup/",
+            "/api/v1/auth/verification/confirm/",
+            "/api/v1/auth/verification/resend/",
+            "/api/v1/auth/phone/change/",
+            "/api/v1/auth/phone/change/confirm/",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(self.client.post(path, {}, format="json").status_code, status.HTTP_404_NOT_FOUND)

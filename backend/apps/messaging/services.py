@@ -1,5 +1,5 @@
 import logging
-from typing import Any, Dict
+from typing import Any, Dict, List
 from django.conf import settings
 from .models import OutboundMessage
 from .providers.base import WhatsAppProvider
@@ -8,38 +8,36 @@ from .providers.hireagents import HireAgentsWhatsAppProvider
 logger = logging.getLogger(__name__)
 
 
-def get_whatsapp_provider(connection_name: str = "auth") -> WhatsAppProvider:
+def get_whatsapp_provider(connection_name: str = "support") -> WhatsAppProvider:
     """
     Factory to retrieve the WhatsApp provider configured for a named connection.
-    Defaults to 'auth' connection.
+    Defaults to the 'support' connection.
     """
     connections = getattr(settings, "HIREAGENTS_CONNECTIONS", {})
     connection_config = connections.get(connection_name, {})
     return HireAgentsWhatsAppProvider(connection=connection_config)
 
 
-def send_whatsapp_verification(
+def whatsapp_connection_configured(connection_name: str) -> bool:
+    connection = getattr(settings, "HIREAGENTS_CONNECTIONS", {}).get(connection_name, {})
+    return bool(connection.get("channel_id") and connection.get("api_key"))
+
+
+def send_whatsapp_template(
     *,
     to: str,
-    code: str,
-    purpose: str = "signup",
-    connection_name: str = "auth",
+    template_name: str,
+    params: List[str],
+    connection_name: str,
     idempotency_key: str | None = None,
 ) -> Dict[str, Any]:
     """
-    High-level messaging service for dispatching verification codes over WhatsApp.
-    The caller has no awareness of whether the underlying transport is HireAgents,
-    Twilio, Meta Cloud API, or SMS.
+    Send an approved WhatsApp template and keep an OutboundMessage log of the attempt.
 
     Passing an idempotency_key makes the call safe to repeat: a key that already reached the
-    provider returns the original result instead of sending a second message.
+    provider returns the original result instead of sending a second message. The key is also
+    forwarded to the provider as its Idempotency-Key header.
     """
-    template_name = getattr(settings, "WHATSAPP_AUTH_TEMPLATE", "auth_verification_otp")
-    variables = {
-        "code": code,
-        "purpose": purpose,
-    }
-
     log_defaults = {
         "provider": "hireagents",
         "connection": connection_name,
@@ -49,7 +47,6 @@ def send_whatsapp_verification(
         "status": OutboundMessage.Status.QUEUED,
     }
 
-    # Log outbound attempt
     if idempotency_key:
         message_log, _ = OutboundMessage.objects.get_or_create(
             idempotency_key=idempotency_key,
@@ -57,7 +54,7 @@ def send_whatsapp_verification(
         )
         if message_log.status == OutboundMessage.Status.SENT:
             logger.info(
-                "WhatsApp verification for key %s was already delivered; skipping provider call",
+                "WhatsApp message for key %s was already sent; skipping provider call",
                 idempotency_key,
             )
             return {"id": message_log.provider_message_id, "deduplicated": True}
@@ -69,7 +66,9 @@ def send_whatsapp_verification(
         result = provider.send_template(
             to=to,
             template_name=template_name,
-            variables=variables,
+            params=params,
+            language=settings.WHATSAPP_TEMPLATE_LANGUAGE,
+            idempotency_key=idempotency_key,
         )
 
         message_log.status = OutboundMessage.Status.SENT
@@ -80,5 +79,6 @@ def send_whatsapp_verification(
         message_log.status = OutboundMessage.Status.FAILED
         message_log.error_message = str(exc)
         message_log.save(update_fields=["status", "error_message", "updated_at"])
-        logger.error("Failed to send WhatsApp verification (%s)", type(exc).__name__)
+        logger.error("Failed to send WhatsApp template %s (%s)", template_name, type(exc).__name__)
         raise
+

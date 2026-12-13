@@ -4,7 +4,6 @@ from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, TokenRefreshSerializer
 from rest_framework_simplejwt.settings import api_settings
-from apps.accounts.phone import normalize_phone
 from apps.accounts.services.authentication import (
     PhoneVerificationRequiredError, SessionRefreshToken, authenticate_user,
     issue_tokens_for_user, rotate_refresh_token,
@@ -43,20 +42,6 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         if api_settings.UPDATE_LAST_LOGIN:
             update_last_login(None, self.user)
         return {"access": tokens["access"], "refresh": tokens["refresh"]}
-
-
-class SignupSerializer(serializers.Serializer):
-    email = serializers.EmailField()
-    phone = serializers.CharField(max_length=30)
-    password = serializers.CharField(write_only=True, min_length=8)
-    first_name = serializers.CharField(required=False, allow_blank=True, default="")
-    last_name = serializers.CharField(required=False, allow_blank=True, default="")
-
-    def validate_phone(self, value):
-        try:
-            return normalize_phone(value)
-        except ValueError as exc:
-            raise serializers.ValidationError(str(exc))
 
 
 class LoginSerializer(serializers.Serializer):

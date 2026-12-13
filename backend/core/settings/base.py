@@ -142,6 +142,7 @@ REST_FRAMEWORK = {
         'store-orders-ip': '30/hour',
         'store-orders-phone': '5/hour',
         'store-search': '60/min',
+        'store-agent-lookup': '120/min',
         'store-quote': '60/min',
         'store-reviews': '5/hour',
         'store-register': '5/hour',
@@ -169,7 +170,6 @@ SPECTACULAR_SETTINGS = {
     ],
     'ENUM_NAME_OVERRIDES': {
         'UserStatusEnum': 'apps.accounts.models.UserStatus.choices',
-        'VerificationPurposeEnum': 'apps.accounts.models.VerificationPurpose.choices',
         'SubscriptionStatusEnum': 'apps.billing.models.Subscription.Status',
         'OrderStatusEnum': 'product.store.models.Order.Status',
     },
@@ -193,28 +193,26 @@ SIMPLE_JWT = {
 # Messaging & WhatsApp Integration Settings (HireAgents)
 # ------------------------------------------------------------------------------
 OTP_SECRET = os.environ.get('OTP_SECRET', 'dev-otp-secret-key-32-chars-minimum-mobser')
-WHATSAPP_AUTH_TEMPLATE = os.environ.get('WHATSAPP_AUTH_TEMPLATE', 'auth_verification_otp')
-HIREAGENTS_BASE_URL = os.environ.get('HIREAGENTS_BASE_URL', 'https://hireagents.blinksolutions.tech')
+# Template names must match templates approved on the channel (GET /api/v1/channels/<id>/templates/).
+# Empty means "not approved yet": the feature stays off instead of failing at send time.
+WHATSAPP_ORDER_TEMPLATE = os.environ.get('WHATSAPP_ORDER_TEMPLATE', '')
+WHATSAPP_TEMPLATE_LANGUAGE = os.environ.get('WHATSAPP_TEMPLATE_LANGUAGE', 'ar')
+# Mudrik (mudrikai.com) runs the HireAgents API; requests authenticate with an X-Api-Key header.
+HIREAGENTS_BASE_URL = os.environ.get('HIREAGENTS_BASE_URL', 'https://mudrikai.com')
+# Seconds a webhook's signed timestamp may differ from now before it is rejected as a replay.
+HIREAGENTS_WEBHOOK_TOLERANCE_S = int(os.environ.get('HIREAGENTS_WEBHOOK_TOLERANCE_S', '300'))
 
 HIREAGENTS_CONNECTIONS = {
-    'auth': {
-        'channel_id': os.environ.get('HIREAGENTS_AUTH_CHANNEL_ID', ''),
-        'api_key': os.environ.get('HIREAGENTS_AUTH_API_KEY', ''),
-        'webhook_api_key': os.environ.get('HIREAGENTS_AUTH_WEBHOOK_API_KEY', 'dev-hireagents-auth-webhook-key'),
-        'webhook_signing_secret': os.environ.get('HIREAGENTS_AUTH_WEBHOOK_SIGNING_SECRET', ''),
-    },
     'support': {
         'channel_id': os.environ.get('HIREAGENTS_SUPPORT_CHANNEL_ID', ''),
         'api_key': os.environ.get('HIREAGENTS_SUPPORT_API_KEY', ''),
-        'webhook_api_key': os.environ.get('HIREAGENTS_SUPPORT_WEBHOOK_API_KEY', 'dev-hireagents-support-webhook-key'),
+        'webhook_api_key': os.environ.get('HIREAGENTS_SUPPORT_WEBHOOK_API_KEY', ''),
         'webhook_signing_secret': os.environ.get('HIREAGENTS_SUPPORT_WEBHOOK_SIGNING_SECRET', ''),
     },
 }
 
-# OTP delivery over WhatsApp needs both auth-channel credentials; otherwise flows fall back to email.
-WHATSAPP_PROVIDER_CONFIGURED = bool(
-    HIREAGENTS_CONNECTIONS['auth']['channel_id'] and HIREAGENTS_CONNECTIONS['auth']['api_key']
-)
+# Shared secret Mudrik's «Customer lookup» sends (X-Api-Key header or ?token=). Empty disables it.
+MUDRIK_LOOKUP_TOKEN = os.environ.get('MUDRIK_LOOKUP_TOKEN', '')
 
 # ------------------------------------------------------------------------------
 # Social Sign-In Providers

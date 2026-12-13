@@ -1,14 +1,11 @@
-from unittest.mock import patch
-
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from apps.accounts.models import AuthSession, User, UserStatus, VerificationChallenge
+from apps.accounts.models import AuthSession, User, UserStatus
 from apps.accounts.services.authentication import issue_tokens_for_user, SessionRefreshToken
-from apps.accounts.services.verification import compute_code_digest
 
 
 class AuthSessionAPITests(APITestCase):
@@ -134,24 +131,3 @@ class AuthSessionAPITests(APITestCase):
         rotated = self.refresh(tokens["refresh"])
         self.assertEqual(rotated.status_code, status.HTTP_200_OK)
         self.assertEqual(SessionRefreshToken(rotated.data["refresh"])["scope"], "phone_onboarding")
-
-    @patch("apps.messaging.tasks.send_verification_message.delay")
-    def test_onboarding_can_complete_phone_verification(self, send):
-        tokens = self.onboarding_tokens()
-        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {tokens["access"]}')
-        response = self.client.post(
-            reverse("auth:phone_change_initiate"), {"new_phone": "+12025550124"}, format="json",
-        )
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        challenge = VerificationChallenge.objects.get(pk=response.data["challenge_id"])
-        challenge.code_digest = compute_code_digest("123456")
-        challenge.save(update_fields=["code_digest"])
-        response = self.client.post(reverse("auth:phone_change_confirm"), {
-            "challenge_id": str(challenge.pk), "code": "123456",
-        }, format="json")
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.user.refresh_from_db()
-        self.assertIsNotNone(self.user.phone_verified_at)
-        self.assertEqual(self.profile(tokens["access"]).status_code, status.HTTP_401_UNAUTHORIZED)
-        replacement = issue_tokens_for_user(self.user)
-        self.assertEqual(SessionRefreshToken(replacement["refresh"])["scope"], "full")
